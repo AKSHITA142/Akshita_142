@@ -25,7 +25,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.h1
-          className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-[-.055em] text-text-primary leading-[.98] mb-7"
+          className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-[-.055em] text-text-primary leading-[1.02] mb-9"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
@@ -38,7 +38,7 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p
-          className="text-text-secondary text-base md:text-lg leading-relaxed mb-9 max-w-xl mx-auto lg:mx-0"
+          className="text-text-secondary text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto lg:mx-0"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
@@ -47,10 +47,11 @@ export default function Hero() {
         </motion.p>
 
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3"
+          className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45 }}
+          style={{ marginTop: "32px", marginBottom: "48px" }}
         >
           <Button
             onClick={() =>
@@ -58,7 +59,10 @@ export default function Hero() {
                 .getElementById("projects")
                 ?.scrollIntoView({ behavior: "smooth" })
             }
-            icon={FiArrowDownRight}>
+            icon={FiArrowDownRight}
+            style={{ padding: "14px 32px", fontSize: "16px", borderRadius: "9999px" }}
+            className="shadow-lg shadow-accent-indigo/25 transition-transform hover:scale-[1.03]"
+          >
             Explore work
           </Button>
           <Button
@@ -70,12 +74,23 @@ export default function Hero() {
             }
             icon={FiDownload}
             href="/resume.pdf"
-            download>
+            download
+            style={{ padding: "14px 32px", fontSize: "16px", borderRadius: "9999px" }}
+            className="transition-all hover:bg-white/5 hover:scale-[1.03]"
+          >
             Download résumé
           </Button>
         </motion.div>
-          <div className="mt-12 pt-7 border-t border-white/10 flex items-center justify-center lg:justify-start gap-8 sm:gap-10">
-            {[['03+', 'Internships'], ['06+', 'Projects'], ['2026', 'Graduate']].map(([value, label]) => <div key={label}><p className="text-text-primary font-extrabold text-xl">{value}</p><p className="text-text-secondary text-[11px] uppercase tracking-wider mt-1">{label}</p></div>)}
+          <div 
+            className="border-t border-white/[0.08] flex items-center justify-center lg:justify-start gap-10 sm:gap-12"
+            style={{ marginTop: "64px", paddingTop: "32px" }}
+          >
+            {[['03+', 'Internships'], ['06+', 'Projects'], ['2026', 'Graduate']].map(([value, label]) => (
+              <div key={label} className="flex flex-col">
+                <p className="text-text-primary font-extrabold text-2xl tracking-tight">{value}</p>
+                <p className="text-text-secondary text-[11px] uppercase tracking-wider mt-1">{label}</p>
+              </div>
+            ))}
           </div>
         </div>
         <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, delay: .25 }} className="hidden lg:flex relative min-h-[480px] items-center justify-center">
