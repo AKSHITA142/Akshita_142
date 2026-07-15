@@ -39,6 +39,7 @@ export default function Button({
         href={href}
         download={download}
         className={classes}
+        whileHover={{ y: -2 }}
         whileTap={{ scale: 0.97 }}
         target={href.startsWith("http") ? "_blank" : undefined}
         rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
@@ -54,6 +55,7 @@ export default function Button({
       type={type}
       onClick={onClick}
       className={classes}
+      whileHover={{ y: -2 }}
       whileTap={{ scale: 0.97 }}
       {...rest}
     >

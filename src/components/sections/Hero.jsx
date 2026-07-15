@@ -7,19 +7,19 @@ import { FiArrowDownRight, FiDownload } from "react-icons/fi";
 
 const technologies = ["Python", "FastAPI", "LangChain", "PostgreSQL", "Docker"];
 
-function FlowLine({ d, active, reducedMotion, reverse = false }) {
+function FlowLine({ d, active, reducedMotion, reverse = false, highlighted = false }) {
   return (
     <>
-      <path d={d} fill="none" stroke="rgba(255,255,255,.13)" strokeWidth="1.35" />
+      <path d={d} fill="none" stroke={highlighted ? "rgba(127, 184, 155, 0.2)" : "rgba(255,255,255,.13)"} strokeWidth={highlighted ? "2.5" : "1.35"} className="transition-all duration-300" />
       <motion.path
         d={d}
         fill="none"
-        stroke="rgba(127,184,155,.84)"
-        strokeWidth="1.35"
+        stroke={highlighted ? "#7fb89b" : "rgba(127,184,155,.84)"}
+        strokeWidth={highlighted ? "1.8" : "1.35"}
         strokeDasharray="3 7"
         strokeLinecap="round"
         animate={active && !reducedMotion ? { strokeDashoffset: reverse ? [0, 32] : [0, -32] } : { strokeDashoffset: 0 }}
-        transition={{ duration: 2.3, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: highlighted ? 1.5 : 2.3, repeat: Infinity, ease: "linear" }}
       />
     </>
   );
@@ -29,6 +29,20 @@ function WorkflowCard() {
   const ref = useRef(null);
   const isInView = useInView(ref, { amount: 0.35 });
   const reduceMotion = useReducedMotion();
+  const [hoveredNode, setHoveredNode] = useState(null);
+
+  const nodeHoverProps = (nodeKey) => ({
+    whileHover: {
+      y: -3,
+      scale: 1.02,
+      borderColor: "rgba(127, 184, 155, 0.4)",
+      boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
+    },
+    transition: { type: "spring", stiffness: 300, damping: 20 },
+    onMouseEnter: () => setHoveredNode(nodeKey),
+    onMouseLeave: () => setHoveredNode(null),
+    className: "rounded-xl border border-white/[.1] bg-white/[.025] px-3 py-3 text-center cursor-pointer transition-all duration-300",
+  });
 
   return (
     <div ref={ref} role="img" aria-label="An API to AI workflow showing a FastAPI service, AI agent, data stores, and a response" className="relative mx-auto w-full max-w-[520px]">
@@ -37,28 +51,28 @@ function WorkflowCard() {
         <div className="mb-5 flex items-center gap-2 border-b border-white/[.08] pb-4">
           <span className="h-2.5 w-2.5 rounded-full bg-white/25" /><span className="h-2.5 w-2.5 rounded-full bg-white/40" /><span className="h-2.5 w-2.5 rounded-full bg-accent-blue/75" />
           <span className="ml-3 font-mono text-[11px] tracking-wide text-text-secondary">ai-request-flow</span>
-          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-accent-blue/20 bg-accent-blue/[.08] px-2 py-1 font-mono text-[10px] text-accent-blue"><span className="h-1.5 w-1.5 rounded-full bg-accent-blue" />architecture</span>
+          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-accent-blue/20 bg-accent-blue/[.08] px-2 py-1 font-mono text-[10px] text-accent-blue"><span className="h-1.5 w-1.5 rounded-full bg-accent-blue animate-pulse-gentle" />architecture</span>
         </div>
 
         <div className="relative">
           <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <FlowLine d="M 25 20 H 75" active={isInView} reducedMotion={reduceMotion} />
-            <FlowLine d="M 75 31 V 48 H 25" active={isInView} reducedMotion={reduceMotion} />
-            <FlowLine d="M 25 59 V 76 H 75" active={isInView} reducedMotion={reduceMotion} reverse />
+            <FlowLine d="M 25 20 H 75" active={isInView} highlighted={hoveredNode === "input" || hoveredNode === "api"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 75 31 V 48 H 25" active={isInView} highlighted={hoveredNode === "api" || hoveredNode === "data" || hoveredNode === "ai"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 25 59 V 76 H 75" active={isInView} highlighted={hoveredNode === "data" || hoveredNode === "ai"} reducedMotion={reduceMotion} reverse />
           </svg>
           <div className="relative grid grid-cols-2 gap-x-11 gap-y-12">
-            <div className="rounded-xl border border-white/[.1] bg-white/[.025] px-3 py-3 text-center">
+            <motion.div {...nodeHoverProps("input")}>
               <p className="font-mono text-[10px] uppercase tracking-[.14em] text-accent-blue">Input</p><p className="mt-1 text-xs font-bold text-text-primary">Client request</p>
-            </div>
-            <div className="rounded-xl border border-white/[.14] bg-white/[.035] px-3 py-3 text-center">
+            </motion.div>
+            <motion.div {...nodeHoverProps("api")} className="rounded-xl border border-white/[.14] bg-white/[.035] px-3 py-3 text-center cursor-pointer transition-all duration-300">
               <p className="font-mono text-[10px] uppercase tracking-[.14em] text-slate-300">API</p><p className="mt-1 text-xs font-bold text-text-primary">FastAPI service</p>
-            </div>
-            <div className="rounded-xl border border-white/[.1] bg-white/[.035] p-4">
+            </motion.div>
+            <motion.div {...nodeHoverProps("data")} className="rounded-xl border border-white/[.1] bg-white/[.035] p-4 cursor-pointer transition-all duration-300">
               <p className="font-mono text-[10px] uppercase tracking-[.14em] text-accent-blue">Data layer</p><p className="mt-1.5 text-sm font-bold text-text-primary">PostgreSQL</p><p className="mt-1 text-[11px] leading-4 text-text-secondary">Structured data, caching, and persistence.</p>
-            </div>
-            <div className="rounded-xl border border-white/[.1] bg-white/[.035] p-4">
+            </motion.div>
+            <motion.div {...nodeHoverProps("ai")} className="rounded-xl border border-white/[.1] bg-white/[.035] p-4 cursor-pointer transition-all duration-300">
               <p className="font-mono text-[10px] uppercase tracking-[.14em] text-slate-300">AI workflow</p><p className="mt-1.5 text-sm font-bold text-text-primary">LLM + LangChain</p><p className="mt-1 text-[11px] leading-4 text-text-secondary">Tools, retrieval, and intelligent automation.</p>
-            </div>
+            </motion.div>
           </div>
         </div>
         <div className="mt-5 flex items-center justify-between border-t border-white/[.08] pt-4 font-mono text-[10px] text-text-secondary">
@@ -110,11 +124,19 @@ export default function Hero() {
       <div className="absolute left-[4%] top-[20%] h-72 w-72 rounded-full bg-accent-indigo/[.16] blur-[125px]" /><div className="absolute bottom-[10%] right-[6%] h-64 w-64 rounded-full bg-accent-blue/[.09] blur-[125px]" />
       <div className="relative z-10 site-container grid items-center gap-10 py-20 lg:grid-cols-[.93fr_1.07fr] lg:gap-8 lg:py-16">
         <div className="text-center lg:text-left">
-          <motion.p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase section-kicker text-slate-300" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}><span className="h-2 w-2 rounded-full bg-accent-blue" /> Backend engineer · AIML developer</motion.p>
+          <motion.p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase section-kicker text-slate-300" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}><span className="h-2 w-2 rounded-full bg-accent-blue animate-pulse-gentle" /> Backend engineer · AIML developer</motion.p>
           <TypewriterHeading />
           <motion.p className="mx-auto max-w-[510px] text-base leading-relaxed text-text-secondary md:text-[17px] lg:mx-0" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4 }}>I design APIs, AI workflows, and data systems that turn complex requirements into dependable software.</motion.p>
           <motion.div className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.5 }}>
-            {technologies.map((technology) => <span key={technology} className="rounded-full border border-white/[.11] bg-white/[.035] px-3 py-1.5 font-mono text-[11px] text-slate-300">{technology}</span>)}
+            {technologies.map((technology) => (
+              <motion.span
+                key={technology}
+                whileHover={{ scale: 1.05, borderColor: "rgba(127,184,155,0.4)" }}
+                className="rounded-full border border-white/[.11] bg-white/[.035] px-3 py-1.5 font-mono text-[11px] text-slate-300 cursor-default transition-all duration-200"
+              >
+                {technology}
+              </motion.span>
+            ))}
           </motion.div>
           <motion.div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.58 }}>
             <Button onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })} icon={FiArrowDownRight} className="w-full rounded-full px-6 py-3 text-sm sm:w-auto">Explore engineering work</Button>

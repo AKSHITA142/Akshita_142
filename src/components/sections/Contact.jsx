@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import { FiGithub, FiLinkedin, FiMail, FiSend } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiMail, FiSend, FiLoader, FiCheckCircle } from "react-icons/fi";
 import { SiLeetcode } from "react-icons/si";
 import Button from "../ui/Button";
 
@@ -19,6 +19,14 @@ const socialLinks = [
     label: "LeetCode",
   },
 ];
+
+const formVariants = {
+  error: {
+    x: [0, -10, 10, -10, 10, -5, 5, 0],
+    transition: { duration: 0.4 },
+  },
+  default: { x: 0 }
+};
 
 export default function Contact() {
   const formRef = useRef();
@@ -47,7 +55,10 @@ export default function Contact() {
   };
 
   const inputClasses =
-    "w-full bg-bg/50 border border-border rounded-xl px-4 py-3 text-text-primary placeholder:text-text-secondary/50 focus:border-accent-blue focus:ring-2 focus:ring-accent-blue/10 focus:outline-none transition-colors duration-200 text-sm";
+    "peer w-full bg-bg/50 border border-border rounded-xl px-4 py-3.5 text-text-primary placeholder-transparent focus:border-accent-blue focus:ring-2 focus:ring-accent-blue/10 focus:outline-none transition-all duration-200 text-sm";
+
+  const labelClasses =
+    "absolute left-4 top-3.5 pointer-events-none text-text-secondary/50 text-sm transition-all duration-200 peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:-top-2.5 peer-focus:text-xs peer-focus:bg-bg peer-focus:px-2 peer-focus:text-accent-blue peer-[&:not(:placeholder-shown)]:-top-2.5 peer-[&:not(:placeholder-shown)]:text-xs peer-[&:not(:placeholder-shown)]:bg-bg peer-[&:not(:placeholder-shown)]:px-2";
 
   return (
     <section id="contact" className="section-space px-5 section-glow">
@@ -91,7 +102,7 @@ export default function Contact() {
                   href={social.href}
                   target={social.href.startsWith("http") ? "_blank" : undefined}
                   rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="w-11 h-11 rounded-xl bg-bg/70 border border-border flex items-center justify-center text-text-secondary hover:text-accent-blue hover:border-accent-blue/60 transition-all duration-200"
+                  className="w-11 h-11 rounded-xl bg-bg/70 border border-border flex items-center justify-center text-text-secondary hover:text-accent-blue hover:border-accent-blue/60 transition-all duration-200 hover:scale-105"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -105,55 +116,107 @@ export default function Contact() {
             ref={formRef}
             onSubmit={handleSubmit}
             aria-busy={sending}
+            variants={formVariants}
+            animate={status === "error" ? "error" : "default"}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col gap-4 rounded-2xl border border-white/[.06] bg-bg/35 p-4"
+            className={`flex flex-col gap-4 rounded-2xl border bg-bg/35 p-4 transition-colors duration-300 ${
+              status === "success" ? "border-green-500/30 shadow-[0_0_20px_rgba(34,197,94,0.06)]" : "border-white/[.06]"
+            }`}
           >
-            <label className="sr-only" htmlFor="contact-name">Your Name</label><input
-              id="contact-name"
-              type="text"
-              name="user_name"
-              placeholder="Your Name"
-              required
-              className={inputClasses}
-            />
-            <label className="sr-only" htmlFor="contact-email">Your Email</label><input
-              id="contact-email"
-              type="email"
-              name="user_email"
-              placeholder="Your Email"
-              required
-              className={inputClasses}
-            />
-            <label className="sr-only" htmlFor="contact-message">Your Message</label><textarea
-              id="contact-message"
-              name="message"
-              placeholder="Your Message"
-              required
-              rows={5}
-              className={`${inputClasses} resize-none`}
-            />
+            <div className="relative w-full">
+              <input
+                id="contact-name"
+                type="text"
+                name="user_name"
+                placeholder="Your Name"
+                required
+                className={inputClasses}
+              />
+              <label htmlFor="contact-name" className={labelClasses}>
+                Your Name
+              </label>
+            </div>
+
+            <div className="relative w-full">
+              <input
+                id="contact-email"
+                type="email"
+                name="user_email"
+                placeholder="Your Email"
+                required
+                className={inputClasses}
+              />
+              <label htmlFor="contact-email" className={labelClasses}>
+                Your Email
+              </label>
+            </div>
+
+            <div className="relative w-full">
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Your Message"
+                required
+                rows={5}
+                className={`${inputClasses} resize-none`}
+              />
+              <label htmlFor="contact-message" className={labelClasses}>
+                Your Message
+              </label>
+            </div>
+
             <Button
               type="submit"
               fullWidth
-              icon={FiSend}
               disabled={sending}
             >
-              {sending ? "Sending..." : "Send Message"}
+              {sending ? (
+                <div className="flex items-center gap-2">
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+                    className="flex"
+                  >
+                    <FiLoader className="w-4 h-4" />
+                  </motion.div>
+                  <span>Sending...</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <FiSend className="w-4 h-4" />
+                  <span>Send Message</span>
+                </div>
+              )}
             </Button>
 
-            {status === "success" && (
-              <p className="text-sm text-green-400 text-center" role="status">
-                ✓ Message sent successfully! I&apos;ll get back to you soon.
-              </p>
-            )}
-            {status === "error" && (
-              <p className="text-sm text-red-400 text-center" role="alert">
-                ✗ Something went wrong. Please try again or email me directly.
-              </p>
-            )}
+            <AnimatePresence>
+              {status === "success" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="flex items-center justify-center gap-2 text-sm text-green-400 mt-2"
+                  role="status"
+                >
+                  <FiCheckCircle className="w-4 h-4" />
+                  <span>Message sent successfully! I&apos;ll get back to you soon.</span>
+                </motion.div>
+              )}
+              {status === "error" && (
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="text-sm text-red-400 text-center mt-2"
+                  role="alert"
+                >
+                  ✗ Something went wrong. Please try again or email me directly.
+                </motion.p>
+              )}
+            </AnimatePresence>
           </motion.form>
         </div>
       </div>

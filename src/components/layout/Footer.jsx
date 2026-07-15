@@ -62,7 +62,7 @@ export default function Footer() {
                 href={social.href}
                 target={social.href.startsWith("http") ? "_blank" : undefined}
                 rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="text-text-secondary hover:text-accent-blue transition-colors p-2 rounded-full hover:bg-surface"
+                className="text-text-secondary hover:text-accent-blue transition-all duration-200 p-2 rounded-full hover:bg-surface hover:scale-110 hover:-translate-y-0.5 inline-block"
                 aria-label={social.label}
               >
                 <social.icon className="w-5 h-5" />

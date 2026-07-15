@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
-import { FiBriefcase, FiBookOpen } from "react-icons/fi";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiBriefcase, FiBookOpen, FiChevronDown } from "react-icons/fi";
 
 const iconColorMap = {
   accentBlue: "#78A98E",
@@ -11,7 +12,7 @@ const containerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.5,
+      staggerChildren: 0.3,
     },
   },
 };
@@ -21,26 +22,31 @@ const lineVariants = {
   visible: {
     scaleY: 1,
     transition: {
-      duration: 1.8,
+      duration: 1.5,
       ease: [0.43, 0.13, 0.23, 0.96],
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.6,
+      duration: 0.5,
       ease: "easeOut",
     },
   },
 };
 
-
 export default function Timeline({ title, subtitle, items }) {
+  const [expandedIndex, setExpandedIndex] = useState(null);
+
+  const toggleExpand = (index) => {
+    setExpandedIndex(expandedIndex === index ? null : index);
+  };
+
   return (
     <section
       id={title.toLowerCase().includes("experience") ? "experience" : "education"}
@@ -82,6 +88,7 @@ export default function Timeline({ title, subtitle, items }) {
             {items.map((entry, index) => {
               const dotColor = iconColorMap[entry.iconColor] || "#78A98E";
               const IconComponent = title.toLowerCase().includes("experience") ? FiBriefcase : FiBookOpen;
+              const isExpanded = expandedIndex === index;
 
               return (
                 <motion.div
@@ -91,20 +98,25 @@ export default function Timeline({ title, subtitle, items }) {
                 >
                   {/* Rounded-Square Icon Box centered on the vertical line */}
                   <motion.div
-                    className="timeline-icon-box rounded-xl flex items-center justify-center border bg-bg shadow-lg"
+                    className="timeline-icon-box rounded-xl flex items-center justify-center border bg-bg shadow-lg cursor-pointer"
                     style={{ borderColor: dotColor, color: dotColor }}
                     whileHover={{ scale: 1.08 }}
+                    onClick={() => toggleExpand(index)}
                     transition={{ type: "spring", stiffness: 300, damping: 15 }}
                   >
                     <IconComponent className="w-5 h-5" />
                   </motion.div>
 
                   <motion.div
-                    className="timeline-card section-card rounded-2xl p-5 md:p-7 min-h-[170px] transition-all duration-300"
-                    whileHover={{ y: -4 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                    layout="position"
+                    className={`timeline-card section-card rounded-2xl p-5 md:p-7 min-h-[170px] transition-all duration-300 cursor-pointer ${
+                      isExpanded ? "border-accent-blue/40 shadow-[0_15px_30px_rgba(0,0,0,0.35)]" : ""
+                    }`}
+                    whileHover={{ y: -2 }}
+                    onClick={() => toggleExpand(index)}
+                    transition={{ type: "spring", stiffness: 300, damping: 22 }}
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                       <div>
                         <h3 className="text-lg md:text-xl font-extrabold text-text-primary mb-2 tracking-tight">
                           {entry.role}
@@ -114,7 +126,7 @@ export default function Timeline({ title, subtitle, items }) {
                         </p>
                       </div>
 
-                      <div className="flex flex-col items-start sm:items-end gap-1 shrink-0 text-right">
+                      <div className="flex flex-col items-start sm:items-end gap-1 shrink-0 text-left sm:text-right">
                         <span className="text-text-secondary text-xs font-medium">
                           {entry.date}
                         </span>
@@ -132,6 +144,47 @@ export default function Timeline({ title, subtitle, items }) {
                     <p className="text-text-secondary text-sm md:text-[14px] leading-relaxed">
                       {entry.description}
                     </p>
+
+                    {entry.details && (
+                      <div className="mt-4 flex items-center justify-between">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleExpand(index);
+                          }}
+                          className="flex items-center gap-1.5 text-xs font-bold text-accent-blue hover:text-text-primary transition-colors cursor-pointer"
+                        >
+                          <span>{isExpanded ? "Hide details" : "View details"}</span>
+                          <motion.div
+                            animate={{ rotate: isExpanded ? 180 : 0 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <FiChevronDown className="w-3.5 h-3.5" />
+                          </motion.div>
+                        </button>
+                      </div>
+                    )}
+
+                    <AnimatePresence initial={false}>
+                      {isExpanded && entry.details && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.25, ease: "easeOut" }}
+                          className="overflow-hidden"
+                        >
+                          <ul className="mt-4 border-t border-white/[.06] pt-4 flex flex-col gap-2.5 list-disc pl-4 text-xs text-text-secondary leading-relaxed">
+                            {entry.details.map((detail, dIdx) => (
+                              <li key={dIdx} className="marker:text-accent-blue">
+                                {detail}
+                              </li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </motion.div>
                 </motion.div>
               );
