@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiMenu, FiX, FiDownload } from "react-icons/fi";
 import Button from "../ui/Button";
@@ -15,6 +15,14 @@ const navLinks = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
   const scrollTo = (e, href) => {
     e.preventDefault();
     const id = href.replace("#", "");
@@ -23,7 +31,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/[.07] bg-bg/75 backdrop-blur-2xl">
+    <nav aria-label="Primary navigation" className="sticky top-0 z-50 border-b border-white/[.07] bg-bg/75 backdrop-blur-2xl">
       <div className="site-container">
         <div className="flex items-center justify-between h-[72px]">
           {/* Logo */}

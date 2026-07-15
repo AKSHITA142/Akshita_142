@@ -89,8 +89,8 @@ export default function Contact() {
                 <a
                   key={social.label}
                   href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="w-11 h-11 rounded-xl bg-bg/70 border border-border flex items-center justify-center text-text-secondary hover:text-accent-blue hover:border-accent-blue/60 transition-all duration-200"
                   aria-label={social.label}
                 >
@@ -104,6 +104,7 @@ export default function Contact() {
           <motion.form
             ref={formRef}
             onSubmit={handleSubmit}
+            aria-busy={sending}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}

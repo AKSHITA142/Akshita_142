@@ -41,7 +41,7 @@ export default function Footer() {
           </p>
 
           {/* Nav Links */}
-          <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2">
+          <nav aria-label="Footer navigation" className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -52,7 +52,7 @@ export default function Footer() {
                 {link.label}
               </a>
             ))}
-          </div>
+          </nav>
 
           {/* Social Icons */}
           <div className="flex items-center gap-3">
@@ -60,8 +60,8 @@ export default function Footer() {
               <a
                 key={social.label}
                 href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={social.href.startsWith("http") ? "_blank" : undefined}
+                rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="text-text-secondary hover:text-accent-indigo transition-colors p-2 rounded-full hover:bg-surface"
                 aria-label={social.label}
               >

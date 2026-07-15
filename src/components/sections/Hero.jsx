@@ -40,7 +40,7 @@ function ArchitectureVisual() {
   }, [isInView, reduceMotion]);
 
   return (
-    <div ref={ref} className="relative mx-auto w-full max-w-[500px]" aria-label="Live backend and machine-learning system architecture illustration">
+    <div ref={ref} role="img" className="relative mx-auto w-full max-w-[500px]" aria-label="Live backend and machine-learning system architecture illustration">
       <div className="absolute -inset-10 rounded-full bg-accent-indigo/10 blur-3xl" />
       <div className="relative overflow-hidden rounded-3xl border border-white/[.12] bg-[#0d1625]/85 p-5 shadow-[0_28px_70px_rgba(0,0,0,.35)] backdrop-blur-xl">
         <div className="mb-6 flex items-center gap-2 border-b border-white/[.08] pb-4">

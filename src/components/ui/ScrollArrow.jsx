@@ -11,7 +11,7 @@ export default function ScrollArrow() {
   return (
     <motion.button
       onClick={handleClick}
-      className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 cursor-pointer p-2"
+      className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-lg p-2 text-text-primary transition-colors hover:bg-white/[.06] focus-visible:outline-none"
       style={{ opacity }}
       aria-label="Scroll to About section"
     >
