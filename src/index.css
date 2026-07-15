@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b1018;
+  --color-surface: #181b25;
+  --color-surface-alt: #202430;
+  --color-border: #343a4b;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #a7afc0;
+  --color-accent-blue: #67e8f9;
+  --color-accent-indigo: #8b5cf6;
+  --color-accent-amber: #fbbf24;
+  --color-tag-blue-bg: #17314a;
+  --color-tag-blue-text: #a5f3fc;
+  --color-tag-teal-bg: #123b3e;
+  --color-tag-teal-text: #99f6e4;
+  --color-tag-purple-bg: #2c1e52;
+  --color-tag-purple-text: #ddd6fe;
+  --font-sans: 'Manrope', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background:
+    radial-gradient(900px 780px at -10% 48%, rgba(18, 62, 84, .34), transparent 66%),
+    radial-gradient(900px 780px at 110% 44%, rgba(20, 67, 91, .34), transparent 66%),
+    linear-gradient(90deg, #0d1721 0%, #10141d 28%, #11141b 50%, #10151d 72%, #0d1822 100%);
+  color: #9CA3AF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono { font-family: 'DM Mono', monospace; }
+.section-kicker { letter-spacing: .16em; }
+.section-rule { width: 46px; height: 2px; background: linear-gradient(90deg, #67e8f9, #8b5cf6); }
+.hero-grid { background-image: linear-gradient(rgba(148,163,184,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.055) 1px, transparent 1px); background-size: 54px 54px; mask-image: linear-gradient(to bottom, #000 0%, transparent 88%); }
+.project-orb { filter: blur(1px); }
+
+.section-glow {
+  position: relative;
+}
+.section-glow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  min-height: 800px;
+  background: radial-gradient(circle, rgba(18, 62, 84, 0.38) 0%, rgba(18, 62, 84, 0.08) 55%, transparent 75%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.portfolio-canvas {
+  background:
+    radial-gradient(900px 780px at -10% 48%, rgba(18, 62, 84, .34), transparent 66%),
+    radial-gradient(900px 780px at 110% 44%, rgba(20, 67, 91, .34), transparent 66%),
+    linear-gradient(90deg, #0d1721 0%, #10141d 28%, #11141b 50%, #10151d 72%, #0d1822 100%);
+}
+
+.project-preview {
+  background: linear-gradient(135deg, rgba(9, 18, 25, .94), rgba(16, 29, 37, .8));
+}
+
+/* A single, explicit page shell keeps every portfolio section aligned. */
+.site-container {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.site-container--narrow {
+  width: min(920px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section-space { padding-block: 6rem; }
+.section-heading { margin-bottom: 4rem; }
+
+@media (max-width: 640px) {
+  .site-container, .site-container--narrow { width: min(100% - 32px, 1120px); }
+  .section-space { padding-block: 4rem; }
+  .section-heading { margin-bottom: 2.5rem; }
+}
+
+::selection {
+  background-color: rgba(79, 70, 229, 0.3);
+  color: #F5F6F8;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0E17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262B38;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4F46E5;
+}

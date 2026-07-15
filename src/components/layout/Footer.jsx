@@ -1,0 +1,76 @@
+import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { SiLeetcode } from "react-icons/si";
+
+const socialLinks = [
+  { icon: FiGithub, href: "https://github.com/yourusername", label: "GitHub" },
+  {
+    icon: FiLinkedin,
+    href: "https://linkedin.com/in/yourusername",
+    label: "LinkedIn",
+  },
+  { icon: FiMail, href: "mailto:your@email.com", label: "Email" },
+  {
+    icon: SiLeetcode,
+    href: "https://leetcode.com/yourusername",
+    label: "LeetCode",
+  },
+];
+
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
+
+export default function Footer() {
+  const scrollTo = (e, href) => {
+    e.preventDefault();
+    const id = href.replace("#", "");
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <footer className="bg-surface-alt border-t border-border">
+      <div className="site-container py-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Copyright */}
+          <p className="text-text-secondary text-sm">
+            © {new Date().getFullYear()} Developer. Built with intent.
+          </p>
+
+          {/* Nav Links */}
+          <div className="flex items-center gap-4">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => scrollTo(e, link.href)}
+                className="text-text-secondary text-sm hover:text-text-primary transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          {/* Social Icons */}
+          <div className="flex items-center gap-3">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-text-secondary hover:text-accent-indigo transition-colors p-2 rounded-full hover:bg-surface"
+                aria-label={social.label}
+              >
+                <social.icon className="w-5 h-5" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
