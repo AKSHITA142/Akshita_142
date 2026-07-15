@@ -43,7 +43,7 @@ export default function Navbar() {
             }}
             className="text-text-primary font-extrabold text-sm tracking-tight flex items-center gap-2"
           >
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-blue to-accent-indigo text-bg flex items-center justify-center font-mono text-sm shadow-lg shadow-accent-indigo/25">D</span>
+            <span className="w-8 h-8 rounded-lg border border-accent-blue/40 bg-surface text-accent-blue flex items-center justify-center font-mono text-sm shadow-[0_0_18px_rgba(120,169,142,.12)]">D</span>
             DEVELOPER<span className="text-accent-blue">.</span>
           </a>
 
@@ -94,7 +94,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-b border-border bg-[#0d1524]/95 backdrop-blur-xl overflow-hidden"
+            className="lg:hidden border-b border-border bg-[#0d0f10]/95 backdrop-blur-xl overflow-hidden"
           >
             <div id="mobile-navigation" className="site-container py-4 flex flex-col gap-1">
               {navLinks.map((link) => (

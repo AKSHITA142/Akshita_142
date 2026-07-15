@@ -10,11 +10,11 @@ const technologies = ["Python", "FastAPI", "LangChain", "PostgreSQL", "Docker"];
 function FlowLine({ d, active, reducedMotion, reverse = false }) {
   return (
     <>
-      <path d={d} fill="none" stroke="rgba(103,232,249,.16)" strokeWidth="1.35" />
+      <path d={d} fill="none" stroke="rgba(255,255,255,.13)" strokeWidth="1.35" />
       <motion.path
         d={d}
         fill="none"
-        stroke="rgba(103,232,249,.9)"
+        stroke="rgba(127,184,155,.84)"
         strokeWidth="1.35"
         strokeDasharray="3 7"
         strokeLinecap="round"
@@ -33,11 +33,11 @@ function WorkflowCard() {
   return (
     <div ref={ref} role="img" aria-label="An API to AI workflow showing a FastAPI service, AI agent, data stores, and a response" className="relative mx-auto w-full max-w-[520px]">
       <div className="absolute -inset-12 rounded-full bg-accent-indigo/[.12] blur-3xl" />
-      <div className="relative overflow-hidden rounded-3xl border border-white/[.12] bg-[#0d1625]/90 p-5 shadow-[0_28px_70px_rgba(0,0,0,.36)] backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-3xl border border-white/[.08] bg-[#111314]/95 p-5 shadow-[0_28px_70px_rgba(0,0,0,.4)] backdrop-blur-xl">
         <div className="mb-5 flex items-center gap-2 border-b border-white/[.08] pb-4">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-300/60" /><span className="h-2.5 w-2.5 rounded-full bg-amber-200/60" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300/60" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/25" /><span className="h-2.5 w-2.5 rounded-full bg-white/40" /><span className="h-2.5 w-2.5 rounded-full bg-accent-blue/75" />
           <span className="ml-3 font-mono text-[11px] tracking-wide text-text-secondary">ai-request-flow</span>
-          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2 py-1 font-mono text-[10px] text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />architecture</span>
+          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-accent-blue/20 bg-accent-blue/[.08] px-2 py-1 font-mono text-[10px] text-accent-blue"><span className="h-1.5 w-1.5 rounded-full bg-accent-blue" />architecture</span>
         </div>
 
         <div className="relative">
@@ -47,17 +47,17 @@ function WorkflowCard() {
             <FlowLine d="M 25 59 V 76 H 75" active={isInView} reducedMotion={reduceMotion} reverse />
           </svg>
           <div className="relative grid grid-cols-2 gap-x-11 gap-y-12">
-            <div className="rounded-xl border border-accent-blue/25 bg-accent-blue/[.08] px-3 py-3 text-center">
+            <div className="rounded-xl border border-white/[.1] bg-white/[.025] px-3 py-3 text-center">
               <p className="font-mono text-[10px] uppercase tracking-[.14em] text-accent-blue">Input</p><p className="mt-1 text-xs font-bold text-text-primary">Client request</p>
             </div>
-            <div className="rounded-xl border border-accent-indigo/35 bg-accent-indigo/[.11] px-3 py-3 text-center">
-              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-violet-300">API</p><p className="mt-1 text-xs font-bold text-text-primary">FastAPI service</p>
+            <div className="rounded-xl border border-white/[.14] bg-white/[.035] px-3 py-3 text-center">
+              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-slate-300">API</p><p className="mt-1 text-xs font-bold text-text-primary">FastAPI service</p>
             </div>
             <div className="rounded-xl border border-white/[.1] bg-white/[.035] p-4">
               <p className="font-mono text-[10px] uppercase tracking-[.14em] text-accent-blue">Data layer</p><p className="mt-1.5 text-sm font-bold text-text-primary">PostgreSQL</p><p className="mt-1 text-[11px] leading-4 text-text-secondary">Structured data, caching, and persistence.</p>
             </div>
-            <div className="rounded-xl border border-violet-300/[.18] bg-violet-300/[.045] p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-violet-300">AI workflow</p><p className="mt-1.5 text-sm font-bold text-text-primary">LLM + LangChain</p><p className="mt-1 text-[11px] leading-4 text-text-secondary">Tools, retrieval, and intelligent automation.</p>
+            <div className="rounded-xl border border-white/[.1] bg-white/[.035] p-4">
+              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-slate-300">AI workflow</p><p className="mt-1.5 text-sm font-bold text-text-primary">LLM + LangChain</p><p className="mt-1 text-[11px] leading-4 text-text-secondary">Tools, retrieval, and intelligent automation.</p>
             </div>
           </div>
         </div>
@@ -87,7 +87,7 @@ function TypewriterHeading() {
 
   let consumedCharacters = 0;
   return (
-    <h1 aria-label={headlineLines.join(" ")} className="mb-5 min-h-[2.06em] text-5xl font-extrabold leading-[1.03] tracking-[-.055em] text-text-primary sm:text-[3.35rem] xl:text-[3.7rem]">
+    <h1 aria-label={headlineLines.join(" ")} className="mb-5 text-2xl font-extrabold leading-[1.2] tracking-[-0.03em] text-text-primary sm:text-3xl lg:text-4xl xl:text-5xl">
       {headlineLines.map((line, index) => {
         const visibleCharacters = Math.max(0, Math.min(line.length, charactersShown - consumedCharacters));
         const isTypingThisLine = charactersShown >= consumedCharacters && charactersShown < consumedCharacters + line.length;

@@ -32,7 +32,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/[.07] bg-[#090f1b]">
+    <footer className="border-t border-white/[.08] bg-[#0d0f10]">
       <div className="site-container py-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-5">
           {/* Copyright */}
@@ -62,7 +62,7 @@ export default function Footer() {
                 href={social.href}
                 target={social.href.startsWith("http") ? "_blank" : undefined}
                 rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="text-text-secondary hover:text-accent-indigo transition-colors p-2 rounded-full hover:bg-surface"
+                className="text-text-secondary hover:text-accent-blue transition-colors p-2 rounded-full hover:bg-surface"
                 aria-label={social.label}
               >
                 <social.icon className="w-5 h-5" />

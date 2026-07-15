@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const variants = {
   primary:
-    "bg-gradient-to-r from-[#7051df] to-[#5b9ee6] text-white shadow-[0_12px_30px_rgba(91,104,215,0.28)] hover:brightness-110 hover:shadow-[0_16px_36px_rgba(91,104,215,0.38)]",
+    "bg-[#7fb89b] text-[#090b0b] shadow-[0_12px_28px_rgba(127,184,155,.18)] hover:bg-[#8cc5a7] hover:shadow-[0_16px_32px_rgba(127,184,155,.24)]",
   outline:
     "border border-border/90 bg-white/[.025] text-text-primary hover:border-accent-blue/55 hover:bg-accent-blue/[.06]",
   ghost:

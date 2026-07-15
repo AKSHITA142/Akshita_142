@@ -55,15 +55,15 @@ export default function Skills() {
         >
           {skills.map((skill) => {
             const IconComponent = icons[skill.icon];
-            const brandColor = skill.color || "#818cf8";
+            const engineeringColor = "#B8C7BD";
             return (
               <motion.div
                 key={skill.name}
                 variants={item}
                 whileHover={{
                   y: -4,
-                  borderColor: brandColor,
-                  boxShadow: `0 0 22px ${brandColor}44`,
+                  borderColor: "#78A98E",
+                  boxShadow: "0 0 22px rgba(120,169,142,.14)",
                 }}
                 className="section-card min-h-28 rounded-xl p-3 flex flex-col items-center justify-center gap-2 transition-all duration-300 cursor-default"
               >
@@ -74,7 +74,7 @@ export default function Skills() {
                   {IconComponent ? (
                     <IconComponent
                       className="w-7 h-7 drop-shadow-sm"
-                      style={{ color: brandColor }}
+                      style={{ color: engineeringColor }}
                     />
                   ) : (
                     <div className="w-8 h-8 rounded bg-surface-alt" />

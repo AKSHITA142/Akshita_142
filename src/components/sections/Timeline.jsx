@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { FiBriefcase, FiBookOpen } from "react-icons/fi";
 
 const iconColorMap = {
-  accentBlue: "#3B82F6",
-  accentIndigo: "#4F46E5",
-  accentAmber: "#F5A623",
+  accentBlue: "#78A98E",
+  accentIndigo: "#78A98E",
+  accentAmber: "#B7C1BA",
 };
 
 const containerVariants = {
@@ -80,7 +80,7 @@ export default function Timeline({ title, subtitle, items }) {
 
           <div className="flex flex-col gap-10 md:gap-12">
             {items.map((entry, index) => {
-              const dotColor = iconColorMap[entry.iconColor] || "#4F46E5";
+              const dotColor = iconColorMap[entry.iconColor] || "#78A98E";
               const IconComponent = title.toLowerCase().includes("experience") ? FiBriefcase : FiBookOpen;
 
               return (

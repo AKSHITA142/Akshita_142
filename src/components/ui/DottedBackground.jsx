@@ -5,7 +5,7 @@ export default function DottedBackground() {
       aria-hidden="true"
       style={{
         backgroundImage:
-          "radial-gradient(circle, #475569 1px, transparent 1px)",
+          "radial-gradient(circle, #48524b 1px, transparent 1px)",
         backgroundSize: "28px 28px",
       }}
     />
