@@ -2,15 +2,14 @@
 
 Welcome! This is the repository for my personal portfolio website. It showcases my work, projects, experiences, and technical skill set as a developer focused on building intelligent and scalable systems.
 
-**Live Site:** [https://akshita-142.vercel.app](https://akshita-142.vercel.app) *(or your deployed Vercel URL)*
-
+**Live Site:** [https://akshita-142.vercel.app](https://akshita-142.vercel.app)
 ---
 
 ## 👤 About Me
-I am a backend development expert and software engineer passionate about AI, Machine Learning, and automation systems. I focus on designing efficient, high-performance backends and integrating intelligent workflows.
+I am a backend developer and software engineer passionate about AI, Machine Learning, and automation systems. I focus on designing efficient, high-performance backends and integrating intelligent workflows.
 
 * 🎓 **Education:** Adani University
-* 🚀 **Professional Experience:** Kombee (along with prior roles at Tata Steel, Edu-versity, and 1Stop AI)
+* 🚀 **Professional Experience:** Kombee
 * 🧠 **Data Structures & Algorithms (DSA):** Strong DSA foundation with **500+ problems solved on LeetCode**, specializing in Dynamic Programming, Graph Algorithms, and advanced Data Structures.
 * 🤖 **AI Automation:** Experience building intelligent AI workflows and automations.
 
