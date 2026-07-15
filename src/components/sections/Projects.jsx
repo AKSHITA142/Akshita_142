@@ -5,10 +5,10 @@ import Pill from "../ui/Pill";
 import projectCodePreview from "../../assets/projects/project-code-preview.png";
 
 const statusStyles = {
-  MVP: "border-white/[.13] bg-white/[.045] text-slate-300",
-  PROTOTYPE: "border-white/[.13] bg-white/[.045] text-slate-300",
-  "IN PROGRESS": "border-accent-blue/20 bg-accent-blue/[.08] text-accent-blue",
-  LIVE: "border-accent-blue/25 bg-accent-blue/[.1] text-accent-blue",
+  MVP: "border-border bg-surface-alt text-text-secondary",
+  PROTOTYPE: "border-border bg-surface-alt text-text-secondary",
+  "IN PROGRESS": "border-accent-blue/20 bg-accent-blue/10 text-accent-blue",
+  LIVE: "border-accent-blue/25 bg-accent-blue/10 text-accent-blue",
 };
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
