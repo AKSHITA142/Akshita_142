@@ -47,7 +47,7 @@ export default function Contact() {
   };
 
   const inputClasses =
-    "w-full bg-surface-alt border border-border rounded-lg px-4 py-3 text-text-primary placeholder:text-text-secondary/50 focus:border-accent-indigo focus:outline-none transition-colors duration-200 text-sm";
+    "w-full bg-bg/50 border border-border rounded-xl px-4 py-3 text-text-primary placeholder:text-text-secondary/50 focus:border-accent-blue focus:ring-2 focus:ring-accent-blue/10 focus:outline-none transition-colors duration-200 text-sm";
 
   return (
     <section id="contact" className="section-space px-5 section-glow">
@@ -60,20 +60,20 @@ export default function Contact() {
           className="section-heading text-center flex flex-col items-center justify-center mx-auto"
         >
           <p className="text-accent-blue font-mono text-xs uppercase section-kicker mb-4">07 / Contact</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-accent-amber mb-3">Let&apos;s make something <span className="text-text-primary">meaningful.</span></h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary mb-3">Let&apos;s make something <span className="text-accent-blue">meaningful.</span></h2>
           <p className="text-text-secondary max-w-lg mx-auto">
             Have a project idea or just want to chat? Drop me a message.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 bg-surface/50 border border-border rounded-3xl p-8 md:p-12">
+        <div className="section-card grid grid-cols-1 lg:grid-cols-2 gap-10 rounded-3xl p-6 md:p-10">
           {/* Left — info + socials */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex flex-col justify-center"
+            className="flex flex-col justify-center lg:pr-8"
           >
             <h3 className="text-xl font-extrabold text-text-primary mb-4">
               Let&apos;s build something great together.
@@ -84,7 +84,7 @@ export default function Contact() {
               through the form or connect with me on socials.
             </p>
 
-            <div className="flex gap-3">
+            <div className="flex gap-3" aria-label="Social links">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -108,23 +108,26 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col gap-5 bg-bg/30 rounded-2xl p-3"
+            className="flex flex-col gap-4 rounded-2xl border border-white/[.06] bg-bg/35 p-4"
           >
-            <input
+            <label className="sr-only" htmlFor="contact-name">Your Name</label><input
+              id="contact-name"
               type="text"
               name="user_name"
               placeholder="Your Name"
               required
               className={inputClasses}
             />
-            <input
+            <label className="sr-only" htmlFor="contact-email">Your Email</label><input
+              id="contact-email"
               type="email"
               name="user_email"
               placeholder="Your Email"
               required
               className={inputClasses}
             />
-            <textarea
+            <label className="sr-only" htmlFor="contact-message">Your Message</label><textarea
+              id="contact-message"
               name="message"
               placeholder="Your Message"
               required
@@ -141,12 +144,12 @@ export default function Contact() {
             </Button>
 
             {status === "success" && (
-              <p className="text-sm text-green-400 text-center">
+              <p className="text-sm text-green-400 text-center" role="status">
                 ✓ Message sent successfully! I&apos;ll get back to you soon.
               </p>
             )}
             {status === "error" && (
-              <p className="text-sm text-red-400 text-center">
+              <p className="text-sm text-red-400 text-center" role="alert">
                 ✗ Something went wrong. Please try again or email me directly.
               </p>
             )}

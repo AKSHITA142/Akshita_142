@@ -32,16 +32,16 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-surface-alt border-t border-border">
+    <footer className="border-t border-white/[.07] bg-[#090f1b]">
       <div className="site-container py-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-5">
           {/* Copyright */}
           <p className="text-text-secondary text-sm">
             © {new Date().getFullYear()} Developer. Built with intent.
           </p>
 
           {/* Nav Links */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}

@@ -30,14 +30,14 @@ export default function Certifications() {
           className="section-heading text-center flex flex-col items-center justify-center mx-auto"
         >
           <p className="text-accent-blue font-mono text-xs uppercase section-kicker mb-4">06 / Credentials</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-accent-amber mb-3">Always <span className="text-text-primary">learning.</span></h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary mb-3">Always <span className="text-accent-blue">learning.</span></h2>
           <p className="text-text-secondary max-w-lg mx-auto">
             Professional achievements and completed courses.
           </p>
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -45,9 +45,9 @@ export default function Certifications() {
         >
           {certifications.map((cert) => (
             <motion.div key={cert.title} variants={item}>
-              <Card className="flex flex-col items-center text-center h-full p-8 md:p-10 min-h-[320px] justify-between">
-                <div className="flex flex-col items-center w-full">
-                  <span className="text-text-secondary text-xs mb-3">
+              <Card className="flex flex-col items-start text-left h-full p-7 min-h-[300px] justify-between">
+                <div className="flex flex-col items-start w-full">
+                  <span className="mb-4 rounded-full border border-border bg-bg/40 px-2.5 py-1 text-[11px] text-text-secondary">
                     {cert.date}
                   </span>
 
@@ -55,7 +55,7 @@ export default function Certifications() {
                     {cert.title}
                   </h3>
 
-                  <p className="text-accent-blue text-sm font-bold mb-4">
+                  <p className="text-accent-blue text-sm font-bold mb-3">
                     {cert.platform}
                   </p>
 

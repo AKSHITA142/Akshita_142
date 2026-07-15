@@ -23,9 +23,9 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/5 bg-bg/80 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 border-b border-white/[.07] bg-bg/75 backdrop-blur-2xl">
       <div className="site-container">
-        <div className="flex items-center justify-between h-[82px]">
+        <div className="flex items-center justify-between h-[72px]">
           {/* Logo */}
           <a
             href="#"
@@ -33,20 +33,20 @@ export default function Navbar() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="text-text-primary font-extrabold text-base tracking-tight flex items-center gap-2"
+            className="text-text-primary font-extrabold text-sm tracking-tight flex items-center gap-2"
           >
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-blue to-accent-indigo text-bg flex items-center justify-center font-mono text-sm">D</span>
+            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-blue to-accent-indigo text-bg flex items-center justify-center font-mono text-sm shadow-lg shadow-accent-indigo/25">D</span>
             DEVELOPER<span className="text-accent-blue">.</span>
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-5">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => scrollTo(e, link.href)}
-                className="py-2 text-[13px] font-semibold text-text-secondary hover:text-text-primary transition-colors duration-200"
+                className="py-2 text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors duration-200"
               >
                 {link.label}
               </a>
@@ -55,7 +55,7 @@ export default function Navbar() {
               href="/resume.pdf"
               download
               variant="primary"
-              className="ml-2 text-xs px-4 py-2"
+              className="ml-1 px-4 py-2 text-xs"
               icon={FiDownload}
             >
               Resume
@@ -65,8 +65,10 @@ export default function Navbar() {
           {/* Mobile Hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden text-text-primary p-2 cursor-pointer"
+            className="lg:hidden rounded-lg p-2 text-text-primary hover:bg-white/5 cursor-pointer"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileOpen ? (
               <FiX className="w-6 h-6" />
@@ -84,9 +86,9 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-surface border-b border-border overflow-hidden"
+            className="lg:hidden border-b border-border bg-[#0d1524]/95 backdrop-blur-xl overflow-hidden"
           >
-            <div className="px-4 py-4 flex flex-col gap-2">
+            <div id="mobile-navigation" className="site-container py-4 flex flex-col gap-1">
               {navLinks.map((link) => (
                 <a
                   key={link.label}

@@ -14,30 +14,25 @@ import { education } from "./data/education";
 export default function App() {
   return (
     <div className="portfolio-canvas min-h-screen">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-[100] focus:rounded-lg focus:bg-bg focus:px-4 focus:py-3 focus:text-text-primary">Skip to content</a>
       <Navbar />
-      <Hero />
-      <SectionDivider />
-      <About />
-      <SectionDivider />
-      <Skills />
-      <SectionDivider />
-      <Projects />
-      <SectionDivider />
-      <Timeline
-        title="Work Experience"
-        subtitle="My professional journey"
-        items={experience}
-      />
-      <SectionDivider />
-      <Timeline
-        title="Education"
-        subtitle="My academic background"
-        items={education}
-      />
-      <SectionDivider />
-      <Certifications />
-      <SectionDivider />
-      <Contact />
+      <main id="main-content">
+        <Hero />
+        <SectionDivider />
+        <About />
+        <SectionDivider />
+        <Skills />
+        <SectionDivider />
+        <Projects />
+        <SectionDivider />
+        <Timeline title="Work Experience" subtitle="My professional journey" items={experience} />
+        <SectionDivider />
+        <Timeline title="Education" subtitle="My academic background" items={education} />
+        <SectionDivider />
+        <Certifications />
+        <SectionDivider />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

@@ -1,6 +1,18 @@
 import { motion } from "framer-motion";
-import * as SiIcons from "react-icons/si";
+import {
+  SiCplusplus, SiPython, SiOpenjdk, SiJavascript, SiHtml5, SiCss,
+  SiReact, SiNextdotjs, SiNodedotjs, SiExpress, SiDjango, SiTailwindcss,
+  SiTensorflow, SiMongodb, SiMysql, SiPostgresql, SiGit, SiGithub,
+  SiPostman, SiVercel,
+} from "react-icons/si";
 import { skills } from "../../data/skills";
+
+const icons = {
+  SiCplusplus, SiPython, SiOpenjdk, SiJavascript, SiHtml5, SiCss,
+  SiReact, SiNextdotjs, SiNodedotjs, SiExpress, SiDjango, SiTailwindcss,
+  SiTensorflow, SiMongodb, SiMysql, SiPostgresql, SiGit, SiGithub,
+  SiPostman, SiVercel,
+};
 
 const container = {
   hidden: {},
@@ -28,38 +40,42 @@ export default function Skills() {
           className="section-heading text-center flex flex-col items-center justify-center mx-auto"
         >
           <p className="text-accent-blue font-mono text-xs uppercase section-kicker mb-4">02 / Toolkit</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-accent-amber mb-3">Tools that bring <span className="text-text-primary">ideas to life.</span></h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary mb-3">Tools that bring <span className="text-accent-blue">ideas to life.</span></h2>
           <p className="text-text-secondary max-w-lg mx-auto">
             Core expertise and technologies I work with daily.
           </p>
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-4"
+          className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-5 xl:grid-cols-5 gap-3"
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
         >
           {skills.map((skill) => {
-            const IconComponent = SiIcons[skill.icon];
+            const IconComponent = icons[skill.icon];
+            const brandColor = skill.color || "#818cf8";
             return (
               <motion.div
                 key={skill.name}
                 variants={item}
                 whileHover={{
                   y: -4,
-                  borderColor: "rgba(79, 70, 229, 1)",
-                  boxShadow: "0 0 20px rgba(79, 70, 229, 0.25)",
+                  borderColor: brandColor,
+                  boxShadow: `0 0 22px ${brandColor}44`,
                 }}
-                className="aspect-square bg-bg/40 border border-border rounded-xl p-3 flex flex-col items-center justify-center gap-2 transition-all duration-300 cursor-default"
+                className="section-card min-h-28 rounded-xl p-3 flex flex-col items-center justify-center gap-2 transition-all duration-300 cursor-default"
               >
                 <motion.div
-                  whileHover={{ scale: 1.1 }}
+                  whileHover={{ scale: 1.15 }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   {IconComponent ? (
-                    <IconComponent className="w-7 h-7 text-accent-blue/80" />
+                    <IconComponent
+                      className="w-7 h-7 drop-shadow-sm"
+                      style={{ color: brandColor }}
+                    />
                   ) : (
                     <div className="w-8 h-8 rounded bg-surface-alt" />
                   )}

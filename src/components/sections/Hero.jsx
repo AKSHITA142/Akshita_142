@@ -7,13 +7,13 @@ import { FiArrowDownRight, FiDownload } from "react-icons/fi";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden px-5">
+    <section className="relative flex min-h-[min(820px,100svh)] items-center overflow-hidden px-5">
       <DottedBackground />
       <div className="hero-grid absolute inset-0" />
       <div className="absolute top-1/4 left-[5%] w-80 h-80 rounded-full bg-accent-indigo/20 blur-[130px]" />
       <div className="absolute right-[3%] bottom-[8%] w-72 h-72 rounded-full bg-accent-blue/10 blur-[130px]" />
 
-      <div className="relative z-10 site-container grid lg:grid-cols-[1.08fr_.72fr] gap-12 items-center pt-20 pb-16">
+      <div className="relative z-10 site-container grid items-center gap-12 py-24 lg:grid-cols-[1.08fr_.72fr] lg:py-20">
         <div className="text-center lg:text-left">
         <motion.p
           className="inline-flex items-center gap-2 text-accent-blue text-xs font-bold uppercase section-kicker mb-6"
@@ -25,7 +25,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.h1
-          className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-[-.055em] text-text-primary leading-[1.02] mb-9"
+          className="mb-7 text-5xl font-extrabold leading-[1.04] tracking-[-.055em] text-text-primary sm:text-6xl md:text-7xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
@@ -38,7 +38,7 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p
-          className="text-text-secondary text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto lg:mx-0"
+          className="max-w-xl text-base leading-relaxed text-text-secondary md:text-lg mx-auto lg:mx-0"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
@@ -47,11 +47,10 @@ export default function Hero() {
         </motion.p>
 
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45 }}
-          style={{ marginTop: "32px", marginBottom: "48px" }}
+          className="mt-8 mb-12 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
         >
           <Button
             onClick={() =>
@@ -60,31 +59,21 @@ export default function Hero() {
                 ?.scrollIntoView({ behavior: "smooth" })
             }
             icon={FiArrowDownRight}
-            style={{ padding: "14px 32px", fontSize: "16px", borderRadius: "9999px" }}
-            className="shadow-lg shadow-accent-indigo/25 transition-transform hover:scale-[1.03]"
+            className="w-full sm:w-auto rounded-full px-7 py-3.5 text-base"
           >
             Explore work
           </Button>
           <Button
             variant="outline"
-            onClick={() =>
-              document
-                .getElementById("contact")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
             icon={FiDownload}
             href="/resume.pdf"
             download
-            style={{ padding: "14px 32px", fontSize: "16px", borderRadius: "9999px" }}
-            className="transition-all hover:bg-white/5 hover:scale-[1.03]"
+            className="w-full sm:w-auto rounded-full px-7 py-3.5 text-base"
           >
             Download résumé
           </Button>
         </motion.div>
-          <div 
-            className="border-t border-white/[0.08] flex items-center justify-center lg:justify-start gap-10 sm:gap-12"
-            style={{ marginTop: "64px", paddingTop: "32px" }}
-          >
+          <div className="mt-12 flex items-center justify-center gap-8 border-t border-white/[.08] pt-7 sm:gap-12 lg:justify-start">
             {[['03+', 'Internships'], ['06+', 'Projects'], ['2026', 'Graduate']].map(([value, label]) => (
               <div key={label} className="flex flex-col">
                 <p className="text-text-primary font-extrabold text-2xl tracking-tight">{value}</p>
@@ -93,7 +82,7 @@ export default function Hero() {
             ))}
           </div>
         </div>
-        <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, delay: .25 }} className="hidden lg:flex relative min-h-[480px] items-center justify-center">
+        <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, delay: .25 }} className="hidden lg:flex relative min-h-[480px] items-center justify-center" aria-hidden="true">
           <div className="absolute w-[350px] h-[350px] rounded-full border border-accent-blue/20" />
           <div className="absolute w-[430px] h-[430px] rounded-full border border-accent-indigo/15" />
           <img src={heroGraphic} alt="Abstract software architecture" className="relative w-[330px] drop-shadow-[0_30px_35px_rgba(0,0,0,.45)]" />

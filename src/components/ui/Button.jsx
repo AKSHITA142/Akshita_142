@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 
 const variants = {
   primary:
-    "bg-accent-indigo text-white shadow-[0_12px_30px_rgba(139,92,246,0.22)] hover:bg-[#9b6df7] hover:shadow-[0_16px_36px_rgba(139,92,246,0.32)]",
+    "bg-gradient-to-r from-[#7051df] to-[#5b9ee6] text-white shadow-[0_12px_30px_rgba(91,104,215,0.28)] hover:brightness-110 hover:shadow-[0_16px_36px_rgba(91,104,215,0.38)]",
   outline:
-    "border border-border bg-surface/50 text-text-primary hover:border-accent-blue/60 hover:bg-accent-blue/5",
+    "border border-border/90 bg-white/[.025] text-text-primary hover:border-accent-blue/55 hover:bg-accent-blue/[.06]",
   ghost:
     "text-text-secondary hover:text-text-primary hover:bg-surface-alt",
 };
@@ -22,7 +22,7 @@ export default function Button({
   ...rest
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer";
+    "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold text-sm transition-all duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-60";
   const widthClass = fullWidth ? "w-full" : "";
   const classes = `${base} ${variants[variant]} ${widthClass} ${className}`;
 
