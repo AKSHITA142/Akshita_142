@@ -17,11 +17,11 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="section-heading"
+          className="section-heading text-center flex flex-col items-center justify-center mx-auto"
         >
           <p className="text-accent-blue font-mono text-xs uppercase section-kicker mb-4">01 / About</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary mb-3">A builder with a <span className="text-accent-indigo">product mindset.</span></h2>
-          <p className="text-text-secondary max-w-xl">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-accent-amber mb-3">A builder with a <span className="text-text-primary">product mindset.</span></h2>
+          <p className="text-text-secondary max-w-xl mx-auto">
             A snapshot of who I am and what I bring to the table.
           </p>
         </motion.div>

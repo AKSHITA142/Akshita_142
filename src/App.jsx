@@ -18,18 +18,23 @@ export default function App() {
       <Hero />
       <SectionDivider />
       <About />
+      <SectionDivider />
       <Skills />
+      <SectionDivider />
       <Projects />
+      <SectionDivider />
       <Timeline
         title="Work Experience"
         subtitle="My professional journey"
         items={experience}
       />
+      <SectionDivider />
       <Timeline
         title="Education"
         subtitle="My academic background"
         items={education}
       />
+      <SectionDivider />
       <Certifications />
       <SectionDivider />
       <Contact />

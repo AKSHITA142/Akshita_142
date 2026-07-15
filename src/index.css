@@ -116,3 +116,42 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #4F46E5;
 }
+
+/* Timeline Layout overrides to prevent overlaps */
+.timeline-line {
+  position: absolute;
+  left: 32px;
+  width: 2px;
+  top: 32px;
+  bottom: 96px;
+  background: linear-gradient(to bottom, #3b82f6, #10b981, #8b5cf6);
+}
+
+.timeline-icon-box {
+  position: absolute;
+  left: 8px;
+  width: 48px;
+  height: 48px;
+  top: 18px;
+  z-index: 10;
+}
+
+.timeline-card {
+  margin-left: 96px;
+  max-width: 48rem; /* max-w-3xl */
+}
+
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 16px;
+  }
+  .timeline-icon-box {
+    left: -4px;
+    width: 40px;
+    height: 40px;
+    top: 14px;
+  }
+  .timeline-card {
+    margin-left: 64px;
+  }
+}

@@ -57,11 +57,11 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="section-heading"
+          className="section-heading text-center flex flex-col items-center justify-center mx-auto"
         >
           <p className="text-accent-blue font-mono text-xs uppercase section-kicker mb-4">07 / Contact</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary mb-3">Let&apos;s make something <span className="text-accent-indigo">meaningful.</span></h2>
-          <p className="text-text-secondary max-w-lg">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-accent-amber mb-3">Let&apos;s make something <span className="text-text-primary">meaningful.</span></h2>
+          <p className="text-text-secondary max-w-lg mx-auto">
             Have a project idea or just want to chat? Drop me a message.
           </p>
         </motion.div>

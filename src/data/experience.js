@@ -6,7 +6,7 @@ export const experience = [
     location: "Kalinganagar, Odisha, India",
     mode: "On-site",
     description:
-      "Completed an 8-week internship working on Tata Steel's Learning & Development platform, with hands-on React.js, Data Analytics, Industry 4.0, and Machine Learning exposure.",
+      "Successfully completed my 8-week Internship at Tata Steel Limited, Kalinganagar, working on Tata Steel – Learning & Development along with hands-on experience in React.js, Data Analytics, Industry 4.0 & Machine Learning.",
     iconColor: "accentBlue",
   },
   {
@@ -16,7 +16,7 @@ export const experience = [
     location: "Remote",
     mode: "Remote",
     description:
-      "Built a tribute page, a Result Management System, and a Performance Management System during a summer internship at Edu-versity.",
+      "Successfully completed my Summer Internship at Edu-versity. Worked on projects like Tribute Page on Dr. APJ Abdul Kalam, Result Management System, and Performance Management System.",
     iconColor: "accentIndigo",
   },
   {
@@ -26,7 +26,7 @@ export const experience = [
     location: "Remote",
     mode: "Remote",
     description:
-      "Front-end development internship: built a company website clone, a calculator web app, and a to-do list application.",
+      "Successfully completed (Front-End Development) Internship at 1Stop. Worked on projects like a 1Stop Company Website Clone, Calculator WebApp, and a To-Do List Application.",
     iconColor: "accentAmber",
   },
 ];
