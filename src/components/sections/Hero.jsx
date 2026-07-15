@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import DottedBackground from "../ui/DottedBackground";
 import ScrollArrow from "../ui/ScrollArrow";
@@ -71,6 +71,38 @@ function WorkflowCard() {
 
 const headlineLines = ["Scalable backends.", "AI automation."];
 
+function TypewriterHeading() {
+  const reduceMotion = useReducedMotion();
+  const fullHeading = headlineLines.join("");
+  const [charactersShown, setCharactersShown] = useState(reduceMotion ? fullHeading.length : 0);
+
+  useEffect(() => {
+    if (reduceMotion || charactersShown >= fullHeading.length) return undefined;
+
+    const currentCharacter = fullHeading[charactersShown];
+    const delay = charactersShown === 0 ? 220 : /[.,]/.test(currentCharacter) ? 240 : 52;
+    const timer = window.setTimeout(() => setCharactersShown((count) => count + 1), delay);
+    return () => window.clearTimeout(timer);
+  }, [charactersShown, fullHeading, reduceMotion]);
+
+  let consumedCharacters = 0;
+  return (
+    <h1 aria-label={headlineLines.join(" ")} className="mb-5 min-h-[2.06em] text-5xl font-extrabold leading-[1.03] tracking-[-.055em] text-text-primary sm:text-[3.35rem] xl:text-[3.7rem]">
+      {headlineLines.map((line, index) => {
+        const visibleCharacters = Math.max(0, Math.min(line.length, charactersShown - consumedCharacters));
+        const isTypingThisLine = charactersShown >= consumedCharacters && charactersShown < consumedCharacters + line.length;
+        consumedCharacters += line.length;
+        return (
+          <span key={line} aria-hidden="true" className={index === 0 ? "block" : "block text-slate-300"}>
+            {line.slice(0, visibleCharacters)}
+            {isTypingThisLine && <span className="ml-1 inline-block animate-pulse text-accent-blue">▋</span>}
+          </span>
+        );
+      })}
+    </h1>
+  );
+}
+
 export default function Hero() {
   return (
     <section className="relative flex min-h-[min(760px,100svh)] items-center overflow-hidden px-5">
@@ -79,9 +111,7 @@ export default function Hero() {
       <div className="relative z-10 site-container grid items-center gap-10 py-20 lg:grid-cols-[.93fr_1.07fr] lg:gap-8 lg:py-16">
         <div className="text-center lg:text-left">
           <motion.p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase section-kicker text-slate-300" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}><span className="h-2 w-2 rounded-full bg-accent-blue" /> Backend engineer · AIML developer</motion.p>
-          <h1 className="mb-5 text-5xl font-extrabold leading-[1.03] tracking-[-.055em] text-text-primary sm:text-[3.35rem] xl:text-[3.7rem]">
-            {headlineLines.map((line, index) => <motion.span key={line} className={index === 0 ? "block" : "block text-slate-300"} initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.12 + index * 0.12, ease: "easeOut" }}>{line}</motion.span>)}
-          </h1>
+          <TypewriterHeading />
           <motion.p className="mx-auto max-w-[510px] text-base leading-relaxed text-text-secondary md:text-[17px] lg:mx-0" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4 }}>I design APIs, AI workflows, and data systems that turn complex requirements into dependable software.</motion.p>
           <motion.div className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.5 }}>
             {technologies.map((technology) => <span key={technology} className="rounded-full border border-white/[.11] bg-white/[.035] px-3 py-1.5 font-mono text-[11px] text-slate-300">{technology}</span>)}
