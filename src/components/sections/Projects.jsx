@@ -42,8 +42,16 @@ export default function Projects() {
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="section-card group flex min-h-[430px] flex-col overflow-hidden rounded-2xl transition-all duration-300"
             >
-              <div className="project-preview relative h-44 overflow-hidden border-b border-border/70">
-                <ProjectArchitecture projectTitle={project.title} isHovered={hoveredCard === project.title} />
+              <div className="project-preview relative h-44 overflow-hidden border-b border-border/70 bg-[#0e1011]">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <ProjectArchitecture projectTitle={project.title} isHovered={hoveredCard === project.title} />
+                )}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d0c]/30 to-transparent" />
               </div>
               <div className="flex flex-1 flex-col p-6">
@@ -54,6 +62,7 @@ export default function Projects() {
                 <div className="mt-auto flex items-center gap-4">
                   <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-text-primary transition-colors hover:text-accent-blue group/link-git"><FiGithub className="h-4 w-4 transition-transform duration-250 group-hover/link-git:rotate-12" /> Source</a>
                   {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-blue transition-colors hover:text-text-primary group/link-live">Live demo <FiExternalLink className="h-4 w-4 transition-transform duration-250 group-hover/link-live:-translate-y-0.5 group-hover/link-live:translate-x-0.5" /></a>}
+                  {project.docUrl && <a href={project.docUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-blue transition-colors hover:text-text-primary group/link-live">Docs <FiExternalLink className="h-4 w-4 transition-transform duration-250 group-hover/link-live:-translate-y-0.5 group-hover/link-live:translate-x-0.5" /></a>}
                 </div>
               </div>
             </motion.article>

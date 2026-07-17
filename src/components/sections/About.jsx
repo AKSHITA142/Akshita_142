@@ -23,7 +23,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mx-auto mt-10 max-w-4xl space-y-10 text-text-secondary leading-9 text-[19px]"
+          className="mx-auto mt-10 max-w-4xl space-y-10 text-text-secondary leading-10 text-[22px]"
         >
           <p>
             I'm a <strong>Backend & AI Engineer</strong> who enjoys transforming complex ideas into scalable, production-ready software. My expertise lies in designing high-performance backend systems, architecting intelligent AI workflows, and building automation solutions that solve real-world problems.

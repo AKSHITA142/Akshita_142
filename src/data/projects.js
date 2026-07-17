@@ -1,12 +1,23 @@
 export const projects = [
   {
-    status: "MVP",
-    title: "Questonaut",
+    status: "LIVE",
+    title: "RelayChat",
     description:
-      "Gamified habit tracker built with Ruby on Rails, focused on clear, motivating progress tracking.",
-    tags: ["Rails", "Hotwire", "Product UX"],
-    github: "https://github.com/yourusername/questonaut",
-    liveUrl: null,
+      "A secure real-time chat application with OTP-based authentication, end-to-end AES-256-GCM encryption, WebRTC video/audio calls, and group messaging. Built for scalability with a focus on privacy and performance.",
+    tags: ["React", "Node.js", "Socket.io", "WebRTC"],
+    github: "https://github.com/AKSHITA142/RelayChat",
+    liveUrl: "https://relay-chat-am.vercel.app/",
+    image: "/images/relaychat-preview.png",
+  },
+  {
+    status: "LIVE",
+    title: "PlugCLI",
+    description:
+      "A lightweight, extensible CLI framework for Java with dynamic plugin loading, annotation-based commands, and middleware hooks for modular command management.",
+    tags: ["Java", "Maven", "CLI Framework"],
+    github: "https://github.com/AKSHITA142/plugCLI",
+    docUrl: "https://plug-cli.vercel.app/",
+    image: "/images/plugcli-preview.png",
   },
   {
     status: "PROTOTYPE",
@@ -44,13 +55,5 @@ export const projects = [
     github: "https://github.com/yourusername/smart-study-planner",
     liveUrl: null,
   },
-  {
-    status: "PROTOTYPE",
-    title: "DevLog CLI",
-    description:
-      "Command-line tool for developers to maintain structured daily logs with Git integration and markdown export.",
-    tags: ["Node.js", "CLI", "Markdown"],
-    github: "https://github.com/yourusername/devlog-cli",
-    liveUrl: null,
-  },
+
 ];
