@@ -2,16 +2,16 @@ import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { SiLeetcode } from "react-icons/si";
 
 const socialLinks = [
-  { icon: FiGithub, href: "https://github.com/yourusername", label: "GitHub" },
+  { icon: FiGithub, href: "https://github.com/AKSHITA142", label: "GitHub" },
   {
     icon: FiLinkedin,
-    href: "https://linkedin.com/in/yourusername",
+    href: "https://www.linkedin.com/in/akshita-jariwala-3b3526375/",
     label: "LinkedIn",
   },
-  { icon: FiMail, href: "mailto:your@email.com", label: "Email" },
+  { icon: FiMail, href: "mailto:akshitajariwala07@gmail.com", label: "Email" },
   {
     icon: SiLeetcode,
-    href: "https://leetcode.com/yourusername",
+    href: "https://leetcode.com/u/AKSHITA_142/",
     label: "LeetCode",
   },
 ];

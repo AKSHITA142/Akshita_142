@@ -5,6 +5,7 @@ import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
+import Profiles from "./components/sections/Profiles";
 import Timeline from "./components/sections/Timeline";
 import Certifications from "./components/sections/Certifications";
 import Contact from "./components/sections/Contact";
@@ -24,6 +25,8 @@ export default function App() {
         <Skills />
         <SectionDivider />
         <Projects />
+        <SectionDivider />
+        <Profiles />
         <SectionDivider />
         <Timeline title="Work Experience" subtitle="My professional journey" items={experience} />
         <SectionDivider />
