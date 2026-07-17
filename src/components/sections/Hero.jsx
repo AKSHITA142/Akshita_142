@@ -112,8 +112,7 @@ function WorkflowCard() {
             <FlowLine d="M 461 135 V 261 H 327" active={isInView} highlighted={hoveredNode === "data" || hoveredNode === "monitoring"} reducedMotion={reduceMotion} />
             
             {/* Connections to/from bottom panel */}
-            <FlowLine d="M 84 221 V 250 H 40 V 282" active={isInView} highlighted={hoveredNode === "auth"} reducedMotion={reduceMotion} />
-            <FlowLine d="M 440 282 V 210 H 461 V 135" active={isInView} highlighted={hoveredNode === "data"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 240 278 V 282" active={isInView} highlighted={hoveredNode === "monitoring"} reducedMotion={reduceMotion} />
           </svg>
           <CompactNode nodeKey="models" className="left-[40%] top-0 h-[62px] w-[30%]" label="LLM providers" title="OpenAI · Gemini" />
           <CompactNode nodeKey="input" className="left-0 top-[78px] h-[57px] w-[13%]" label="clients" title="Web" icon={FiGlobe} />
