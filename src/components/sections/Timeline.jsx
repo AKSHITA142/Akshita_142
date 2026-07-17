@@ -124,6 +124,18 @@ export default function Timeline({ title, subtitle, items }) {
                         <p className="text-text-primary font-semibold text-sm">
                           {entry.company}
                         </p>
+                        {entry.tags && (
+                          <div className="flex flex-wrap gap-1.5 mt-2">
+                            {entry.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-accent-blue/10 text-accent-blue border border-accent-blue/20 tracking-wide"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       <div className="flex flex-col items-start sm:items-end gap-1 shrink-0 text-left sm:text-right">
@@ -182,6 +194,21 @@ export default function Timeline({ title, subtitle, items }) {
                               </li>
                             ))}
                           </ul>
+                          {entry.technologies && (
+                            <div className="mt-4 pt-3 border-t border-white/[.06]">
+                              <p className="text-[9px] font-mono uppercase tracking-widest text-text-muted mb-2">Technologies</p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {entry.technologies.map((tech) => (
+                                  <span
+                                    key={tech}
+                                    className="text-[10px] font-medium px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-text-secondary"
+                                  >
+                                    {tech}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
                         </motion.div>
                       )}
                     </AnimatePresence>

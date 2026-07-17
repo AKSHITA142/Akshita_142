@@ -2,17 +2,17 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   SiCplusplus, SiPython, SiOpenjdk, SiJavascript, SiHtml5, SiCss,
-  SiReact, SiNextdotjs, SiNodedotjs, SiExpress, SiDjango, SiTailwindcss,
-  SiTensorflow, SiMongodb, SiMysql, SiPostgresql, SiGit, SiGithub,
-  SiPostman, SiVercel,
+  SiReact, SiNextdotjs, SiNodedotjs, SiExpress, SiFastapi, SiTailwindcss,
+  SiPytorch, SiLangchain, SiLanggraph, SiAgentskills, SiMongodb, SiMysql, SiPostgresql,
+  SiGit, SiGithub, SiPostman, SiVercel, SiDocker, SiRailway, SiRender,
 } from "react-icons/si";
 import { skills } from "../../data/skills";
 
 const icons = {
   SiCplusplus, SiPython, SiOpenjdk, SiJavascript, SiHtml5, SiCss,
-  SiReact, SiNextdotjs, SiNodedotjs, SiExpress, SiDjango, SiTailwindcss,
-  SiTensorflow, SiMongodb, SiMysql, SiPostgresql, SiGit, SiGithub,
-  SiPostman, SiVercel,
+  SiReact, SiNextdotjs, SiNodedotjs, SiExpress, SiFastapi, SiTailwindcss,
+  SiPytorch, SiLangchain, SiLanggraph, SiAgentskills, SiMongodb, SiMysql, SiPostgresql,
+  SiGit, SiGithub, SiPostman, SiVercel, SiDocker, SiRailway, SiRender,
 };
 
 const container = {
@@ -140,7 +140,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="section-heading mb-3 text-center flex flex-col items-center justify-center mx-auto"
+          className="section-heading mb-1 text-center flex flex-col items-center justify-center mx-auto"
         >
           <p className="text-accent-blue font-mono text-xs uppercase section-kicker mb-2">02 / Toolkit</p>
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary mb-1.5">Tools that bring <span className="text-accent-blue">ideas to life.</span></h2>
@@ -150,8 +150,8 @@ export default function Skills() {
         </motion.div>
 
         {/* Technical Skills Group */}
-        <div className="mb-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-2.5 text-center">Technical Skills</h3>
+        <div className="mb-3">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5 text-center">Technical Skills</h3>
           <motion.div
             layout
             className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-5 xl:grid-cols-5 gap-2"
@@ -166,7 +166,7 @@ export default function Skills() {
 
         {/* Tools & Platforms Group */}
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-2.5 text-center">Tools & Platforms</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5 text-center">Tools & Platforms</h3>
           <motion.div
             layout
             className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-5 xl:grid-cols-5 gap-2"

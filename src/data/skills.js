@@ -90,12 +90,12 @@ export const skills = [
     type: "tech"
   },
   {
-    name: "Django",
-    icon: "SiDjango",
-    color: "#092E20",
+    name: "FastAPI",
+    icon: "SiFastapi",
+    color: "#009688",
     level: "Advanced",
-    description: "Rapid development Python framework with pre-configured ORM and admin control panels.",
-    projects: ["Result Management System"],
+    description: "High-performance async Python APIs with auto-docs, Pydantic validation, and OpenAPI spec generation.",
+    projects: ["AI Workflow APIs", "ML Pipeline Dashboard"],
     type: "tech"
   },
   {
@@ -108,12 +108,48 @@ export const skills = [
     type: "tech"
   },
   {
-    name: "TensorFlow",
-    icon: "SiTensorflow",
-    color: "#FF6F00",
+    name: "PyTorch",
+    icon: "SiPytorch",
+    color: "#EE4C2C",
     level: "Advanced",
-    description: "Training neural networks, computing metrics, and exporting ML configurations.",
+    description: "Deep learning model training, custom neural architectures, and tensor computation.",
     projects: ["ML Pipeline Dashboard"],
+    type: "tech"
+  },
+  {
+    name: "LangChain",
+    icon: "SiLangchain",
+    color: "#1C3C3C",
+    level: "Advanced",
+    description: "Composable LLM chains, retrieval-augmented generation, and prompt orchestration.",
+    projects: ["AI Workflow APIs"],
+    type: "tech"
+  },
+  {
+    name: "LangGraph",
+    icon: "SiLanggraph",
+    color: "#7FBDA0",
+    level: "Advanced",
+    description: "Stateful multi-agent orchestration and cyclic graph-based AI workflows.",
+    projects: ["AI Workflow APIs"],
+    type: "tech"
+  },
+  {
+    name: "AI Agents",
+    icon: "SiAgentskills",
+    color: "#10A37F",
+    level: "Advanced",
+    description: "Designing and deploying autonomous AI agents with tool-calling, memory, and planning capabilities.",
+    projects: ["AI Workflow APIs"],
+    type: "tech"
+  },
+  {
+    name: "pgvector",
+    icon: "SiPostgresql",
+    color: "#4169E1",
+    level: "Advanced",
+    description: "Vector similarity search on PostgreSQL for embedding-based retrieval pipelines.",
+    projects: ["ML Pipeline Dashboard", "AI Workflow APIs"],
     type: "tech"
   },
   {
@@ -177,6 +213,33 @@ export const skills = [
     level: "Advanced",
     description: "Zero-config deployment hosting, environment variables, and edge functions.",
     projects: ["Portfolio Site"],
+    type: "tool"
+  },
+  {
+    name: "Docker",
+    icon: "SiDocker",
+    color: "#2496ED",
+    level: "Advanced",
+    description: "Containerizing applications, building images, and managing multi-service compose setups.",
+    projects: ["AI Workflow APIs", "ML Pipeline Dashboard"],
+    type: "tool"
+  },
+  {
+    name: "Railway",
+    icon: "SiRailway",
+    color: "#0B0D0E",
+    level: "Advanced",
+    description: "One-click cloud deployments with instant provisioning and environment management.",
+    projects: ["AI Workflow APIs"],
+    type: "tool"
+  },
+  {
+    name: "Render",
+    icon: "SiRender",
+    color: "#46E3B7",
+    level: "Advanced",
+    description: "Auto-deploying web services, cron jobs, and background workers from GitHub.",
+    projects: ["Smart Study Planner"],
     type: "tool"
   }
 ];

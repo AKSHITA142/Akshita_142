@@ -1,17 +1,17 @@
 export const education = [
   {
-    role: "Bachelor of Technology (B.Tech) – Computer Science and Engineering",
-    company: "GIET University, Gunupur, Odisha",
-    date: "Sep 2022 – May 2026",
-    location: "Grade: B",
+    role: "Bachelor of Technology (B.Tech) – CSE(AI-ML)",
+    company: "Adani University, Ahmedabad",
+    date: "July 2024 – May 2028",
+    location: "CGPA: 9.6",
     mode: null,
     description:
-      "Focus on MERN Stack Development, Java, and Data Structures & Algorithms. Daily GitHub contributions and consistent LeetCode practice.",
+      "Focus on MERN Stack Development, AI-ML, Java, and Data Structures & Algorithms. Daily GitHub contributions and consistent LeetCode practice.",
     iconColor: "accentIndigo",
     details: [
-      "Core Courses: Data Structures & Algorithms, Object-Oriented Programming (Java), Database Management Systems (DBMS), Software Engineering.",
-      "Extracurriculars: Active contributor to open-source repositories and daily LeetCode practitioner.",
-      "Tech Focus: Full-stack MERN development and deep-dive into AI/ML frameworks."
+      "Core Courses: Data Structures & Algorithms, Java programming, MERN Stack development, and applied AI/ML concepts.",
+      "Extracurriculars: Daily GitHub contributions and consistent LeetCode practice to strengthen problem-solving skills.",
+      "Tech Focus: MERN full-stack development, AI/ML research, and software engineering best practices."
     ]
   },
   {
