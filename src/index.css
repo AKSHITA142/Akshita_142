@@ -71,6 +71,7 @@ html.light {
 }
 
 * { box-sizing: border-box; }
+h1, h2, h3, h4, h5, h6, p { margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 body {
   margin: 0;

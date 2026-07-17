@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 import { projects } from "../../data/projects";
 import Pill from "../ui/Pill";
-import projectCodePreview from "../../assets/projects/project-code-preview.png";
+import ProjectArchitecture from "../ui/ProjectArchitecture";
 
 const statusStyles = {
   MVP: "border-border bg-surface-alt text-text-secondary",
@@ -16,6 +17,8 @@ const item = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transiti
 
 
 export default function Projects() {
+  const [hoveredCard, setHoveredCard] = useState(null);
+
   return (
     <section id="projects" className="section-space px-5 section-glow">
       <div className="mx-auto w-[min(100%,1080px)]">
@@ -34,12 +37,14 @@ export default function Projects() {
                 borderColor: "rgba(120, 169, 142, 0.35)",
                 boxShadow: "0 15px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(120, 169, 142, 0.05)",
               }}
+              onMouseEnter={() => setHoveredCard(project.title)}
+              onMouseLeave={() => setHoveredCard(null)}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="section-card group flex min-h-[430px] flex-col overflow-hidden rounded-2xl transition-all duration-300"
             >
               <div className="project-preview relative h-44 overflow-hidden border-b border-border/70">
-                <img src={projectCodePreview} alt={`${project.title} project preview`} className="h-full w-full object-cover object-center brightness-90 contrast-[1.08] grayscale-[.3] transition duration-500 group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0" loading="lazy" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d0c]/45 to-transparent" />
+                <ProjectArchitecture projectTitle={project.title} isHovered={hoveredCard === project.title} />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d0c]/30 to-transparent" />
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <span className={`mb-4 w-fit rounded-full border px-2.5 py-1 text-[10px] font-bold tracking-[.12em] ${statusStyles[project.status]}`}>{project.status}</span>

@@ -3,7 +3,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import DottedBackground from "../ui/DottedBackground";
 import ScrollArrow from "../ui/ScrollArrow";
 import Button from "../ui/Button";
-import { FiArrowDownRight, FiDownload } from "react-icons/fi";
+import { FiArrowDownRight, FiDatabase, FiDownload, FiGlobe, FiLock, FiServer, FiTool, FiUser, FiCpu, FiCheckSquare, FiShield, FiActivity, FiLayers } from "react-icons/fi";
 
 const technologies = ["Python", "FastAPI", "LangChain", "PostgreSQL", "Docker"];
 
@@ -41,8 +41,47 @@ function WorkflowCard() {
     transition: { type: "spring", stiffness: 300, damping: 20 },
     onMouseEnter: () => setHoveredNode(nodeKey),
     onMouseLeave: () => setHoveredNode(null),
-    className: "rounded-xl border border-white/[.1] bg-white/[.025] px-3 py-3 text-center cursor-pointer transition-all duration-300",
+    className: "absolute rounded-lg border border-white/[.1] bg-[#121718]/95 px-1.5 py-1 text-center cursor-pointer transition-all duration-300 flex flex-col justify-center items-center overflow-hidden",
   });
+
+  const CompactNode = ({ nodeKey, className, label, title, detail, icon: Icon }) => (
+    <motion.div {...nodeHoverProps(nodeKey)} className={`${nodeHoverProps(nodeKey).className} ${className}`}>
+      <p className="font-mono text-[7.5px] font-medium uppercase tracking-[.1em] text-accent-blue m-0 leading-none">{label}</p>
+      {Icon && <Icon className="mx-auto mt-1 text-[15px] text-accent-blue shrink-0" />}
+      <p className={`${Icon ? "mt-0.5" : "mt-1"} text-[9.5px] font-bold leading-tight text-white m-0`}>{title}</p>
+      {detail && <p className="mt-0.5 text-[7.5px] leading-none text-slate-400 m-0">{detail}</p>}
+    </motion.div>
+  );
+
+  const OrchestrationNode = ({ nodeKey, className }) => (
+    <motion.div
+      {...nodeHoverProps(nodeKey)}
+      className={`${nodeHoverProps(nodeKey).className} ${className} !justify-start !items-stretch !p-2 text-left`}
+    >
+      <p className="font-mono text-[8px] font-semibold uppercase tracking-[.12em] text-accent-blue text-center mb-1 leading-none">
+        AI Orchestration
+      </p>
+      <p className="text-[9.5px] font-bold leading-tight text-white text-center mb-2">LangGraph</p>
+      <div className="flex flex-col gap-1 w-full">
+        <div className="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.05] rounded px-1.5 py-0.5 text-[8.5px] text-white">
+          <FiUser className="w-2.5 h-2.5 text-accent-blue shrink-0" />
+          <span className="font-medium">Agent</span>
+        </div>
+        <div className="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.05] rounded px-1.5 py-0.5 text-[8.5px] text-white">
+          <FiTool className="w-2.5 h-2.5 text-accent-blue shrink-0" />
+          <span className="font-medium">Tools</span>
+        </div>
+        <div className="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.05] rounded px-1.5 py-0.5 text-[8.5px] text-white">
+          <FiCpu className="w-2.5 h-2.5 text-accent-blue shrink-0" />
+          <span className="font-medium">Memory</span>
+        </div>
+        <div className="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.05] rounded px-1.5 py-0.5 text-[8.5px] text-white">
+          <FiCheckSquare className="w-2.5 h-2.5 text-accent-blue shrink-0" />
+          <span className="font-medium">Planner</span>
+        </div>
+      </div>
+    </motion.div>
+  );
 
   return (
     <div ref={ref} role="img" aria-label="An API to AI workflow showing a FastAPI service, AI agent, data stores, and a response" className="relative mx-auto w-full max-w-[520px]">
@@ -54,29 +93,65 @@ function WorkflowCard() {
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-accent-blue/20 bg-accent-blue/[.08] px-2 py-1 font-mono text-[10px] text-accent-blue"><span className="h-1.5 w-1.5 rounded-full bg-accent-blue animate-pulse-gentle" />architecture</span>
         </div>
 
-        <div className="relative">
-          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <FlowLine d="M 25 14.5 H 75" active={isInView} highlighted={hoveredNode === "input" || hoveredNode === "api"} reducedMotion={reduceMotion} />
-            <FlowLine d="M 75 23 V 49.5 H 25" active={isInView} highlighted={hoveredNode === "api" || hoveredNode === "data" || hoveredNode === "ai"} reducedMotion={reduceMotion} />
-            <FlowLine d="M 25 57 V 84 H 75" active={isInView} highlighted={hoveredNode === "data" || hoveredNode === "ai"} reducedMotion={reduceMotion} reverse />
+        <div className="relative h-[318px]">
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 480 318" preserveAspectRatio="none" aria-hidden="true">
+            <defs><marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#7fb89b" /></marker></defs>
+            <FlowLine d="M 62 104 H 84" active={isInView} highlighted={hoveredNode === "input" || hoveredNode === "api"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 171 104 H 196" active={isInView} highlighted={hoveredNode === "api" || hoveredNode === "ai"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 314 104 H 337" active={isInView} highlighted={hoveredNode === "ai" || hoveredNode === "retrieval"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 437 104 H 455" active={isInView} highlighted={hoveredNode === "retrieval" || hoveredNode === "data"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 255 62 V 78" active={isInView} highlighted={hoveredNode === "models" || hoveredNode === "ai"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 127 134 V 163" active={isInView} highlighted={hoveredNode === "api" || hoveredNode === "auth"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 255 151 V 190 H 340" active={isInView} highlighted={hoveredNode === "ai" || hoveredNode === "tools"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 388 135 V 190" active={isInView} highlighted={hoveredNode === "retrieval" || hoveredNode === "tools"} reducedMotion={reduceMotion} reverse />
+            <FlowLine d="M 255 151 V 244" active={isInView} highlighted={hoveredNode === "ai" || hoveredNode === "monitoring"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 350 256 V 261 H 327" active={isInView} highlighted={hoveredNode === "tools" || hoveredNode === "monitoring"} reducedMotion={reduceMotion} reverse />
+            
+            {/* Connections from DB (data) to tools, monitoring, and bottom panel */}
+            <FlowLine d="M 461 135 V 223 H 456" active={isInView} highlighted={hoveredNode === "data" || hoveredNode === "tools"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 461 135 V 261 H 327" active={isInView} highlighted={hoveredNode === "data" || hoveredNode === "monitoring"} reducedMotion={reduceMotion} />
+            
+            {/* Connections to/from bottom panel */}
+            <FlowLine d="M 84 221 V 250 H 40 V 282" active={isInView} highlighted={hoveredNode === "auth"} reducedMotion={reduceMotion} />
+            <FlowLine d="M 440 282 V 210 H 461 V 135" active={isInView} highlighted={hoveredNode === "data"} reducedMotion={reduceMotion} />
           </svg>
-          <div className="relative grid grid-cols-2 gap-x-11 gap-y-12">
-            <motion.div {...nodeHoverProps("input")}>
-              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-accent-blue">Input</p><p className="mt-1 text-xs font-bold text-white">Client request</p>
-            </motion.div>
-            <motion.div {...nodeHoverProps("api")} className="rounded-xl border border-white/[.14] bg-white/[.035] px-3 py-3 text-center cursor-pointer transition-all duration-300">
-              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-slate-300">API</p><p className="mt-1 text-xs font-bold text-white">FastAPI service</p>
-            </motion.div>
-            <motion.div {...nodeHoverProps("data")} className="rounded-xl border border-white/[.1] bg-white/[.035] p-4 cursor-pointer transition-all duration-300">
-              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-accent-blue">Data layer</p><p className="mt-1.5 text-sm font-bold text-white">PostgreSQL</p><p className="mt-1 text-[11px] leading-4 text-slate-400">Structured data, caching, and persistence.</p>
-            </motion.div>
-            <motion.div {...nodeHoverProps("ai")} className="rounded-xl border border-white/[.1] bg-white/[.035] p-4 cursor-pointer transition-all duration-300">
-              <p className="font-mono text-[10px] uppercase tracking-[.14em] text-slate-300">AI workflow</p><p className="mt-1.5 text-sm font-bold text-white">LLM + LangChain</p><p className="mt-1 text-[11px] leading-4 text-slate-400">Tools, retrieval, and intelligent automation.</p>
-            </motion.div>
+          <CompactNode nodeKey="models" className="left-[40%] top-0 h-[62px] w-[30%]" label="LLM providers" title="OpenAI · Gemini" />
+          <CompactNode nodeKey="input" className="left-0 top-[78px] h-[57px] w-[13%]" label="clients" title="Web" icon={FiGlobe} />
+          <CompactNode nodeKey="api" className="left-[17.5%] top-[78px] h-[57px] w-[18%]" label="API gateway" title="FastAPI" icon={FiServer} />
+          <OrchestrationNode nodeKey="ai" className="left-[41%] top-[78px] h-[148px] w-[24%]" />
+          <CompactNode nodeKey="retrieval" className="left-[70%] top-[78px] h-[57px] w-[21%]" label="retrieval" title="pgvector" detail="Vector store" icon={FiDatabase} />
+          <CompactNode nodeKey="data" className="right-0 top-[78px] h-[57px] w-[8%] min-w-[38px]" label="data" title="DB" icon={FiDatabase} />
+          <CompactNode nodeKey="auth" className="left-[17.5%] top-[163px] h-[58px] w-[18%]" label="security" title="JWT / OAuth" icon={FiLock} />
+          <CompactNode nodeKey="tools" className="left-[70%] top-[190px] h-[66px] w-[27%]" label="tools & integrations" title="Search · docs · custom APIs" icon={FiTool} />
+          <CompactNode nodeKey="monitoring" className="left-[26%] top-[244px] h-[34px] w-[42%] !py-1" label="monitoring & observability" title="Logs  ·  Metrics  ·  Tracing  ·  Alerts" />
+
+          {/* Bottom horizontal panel */}
+          <div className="absolute left-0 right-0 bottom-0 flex items-center justify-between rounded-xl border border-white/[.08] bg-black/20 px-2 py-2 text-[6.5px] font-bold tracking-wider text-slate-300">
+            <div className="flex flex-1 items-center justify-center gap-1">
+              <FiGlobe className="h-2.5 w-2.5 text-accent-blue shrink-0" />
+              <span className="whitespace-nowrap">Scalable APIs</span>
+            </div>
+            <div className="h-4 w-px bg-white/[0.08]" />
+            <div className="flex flex-1 items-center justify-center gap-1">
+              <FiCpu className="h-2.5 w-2.5 text-accent-blue shrink-0" />
+              <span className="whitespace-nowrap">AI Automation</span>
+            </div>
+            <div className="h-4 w-px bg-white/[0.08]" />
+            <div className="flex flex-1 items-center justify-center gap-1">
+              <FiShield className="h-2.5 w-2.5 text-accent-blue shrink-0" />
+              <span className="whitespace-nowrap">Secure by Design</span>
+            </div>
+            <div className="h-4 w-px bg-white/[0.08]" />
+            <div className="flex flex-1 items-center justify-center gap-1">
+              <FiActivity className="h-2.5 w-2.5 text-accent-blue shrink-0" />
+              <span className="whitespace-nowrap">Real-time Processing</span>
+            </div>
+            <div className="h-4 w-px bg-white/[0.08]" />
+            <div className="flex flex-1 items-center justify-center gap-1">
+              <FiLayers className="h-2.5 w-2.5 text-accent-blue shrink-0" />
+              <span className="whitespace-nowrap">Clean Architecture</span>
+            </div>
           </div>
-        </div>
-        <div className="mt-5 flex items-center justify-between border-t border-white/[.08] pt-4 font-mono text-[10px] text-slate-400">
-          <span>validate → process → respond<span className={isInView && !reduceMotion ? "ml-1 inline-block animate-pulse text-accent-blue" : "ml-1 inline-block text-accent-blue"}>▋</span></span><span className="text-accent-blue">API / AI</span>
         </div>
       </div>
     </div>
