@@ -3,7 +3,8 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import DottedBackground from "../ui/DottedBackground";
 import ScrollArrow from "../ui/ScrollArrow";
 import Button from "../ui/Button";
-import { FiArrowDownRight, FiDatabase, FiDownload, FiGlobe, FiLock, FiServer, FiTool, FiUser, FiCpu, FiCheckSquare, FiShield, FiActivity, FiLayers } from "react-icons/fi";
+import { FiArrowDownRight, FiDatabase, FiDownload, FiGlobe, FiLock, FiServer, FiTool, FiUser, FiCpu, FiCheckSquare, FiShield, FiActivity, FiLayers, FiCode, FiBriefcase } from "react-icons/fi";
+import { FaGraduationCap, FaRocket } from "react-icons/fa";
 
 const technologies = ["Python", "FastAPI", "LangChain", "PostgreSQL", "Docker"];
 
@@ -61,7 +62,6 @@ function WorkflowCard() {
       <p className="font-mono text-[8px] font-semibold uppercase tracking-[.12em] text-accent-blue text-center mb-1 leading-none">
         AI Orchestration
       </p>
-      <p className="text-[9.5px] font-bold leading-tight text-white text-center mb-2">LangGraph</p>
       <div className="flex flex-col gap-1 w-full">
         <div className="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.05] rounded px-1.5 py-0.5 text-[8.5px] text-white">
           <FiUser className="w-2.5 h-2.5 text-accent-blue shrink-0" />
@@ -216,10 +216,32 @@ export default function Hero() {
             <Button onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })} icon={FiArrowDownRight} className="w-full rounded-full px-6 py-3 text-sm sm:w-auto">Explore engineering work</Button>
             <Button variant="outline" icon={FiDownload} href="/resume.pdf" download className="w-full rounded-full px-6 py-3 text-sm sm:w-auto">Download résumé</Button>
           </motion.div>
-          <motion.div className="mt-8 flex items-center justify-center gap-8 border-t border-white/[.08] pt-5 sm:gap-12 lg:justify-start" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45, delay: 0.7 }}>
-            {["06+|Projects built", "03|Internships", "2026|B.Tech graduate"].map((item) => {
-              const [value, label] = item.split("|");
-              return <div key={label}><p className="text-xl font-extrabold tracking-tight text-text-primary">{value}</p><p className="mt-1 text-[10px] font-semibold uppercase tracking-[.1em] text-text-secondary">{label}</p></div>;
+          <motion.div 
+            className="mt-6 grid grid-cols-2 gap-x-3 gap-y-3 border-t border-white/[.08] pt-4 sm:grid-cols-4" 
+            initial={{ opacity: 0, y: 10 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.45, delay: 0.7 }}
+          >
+            {[
+              { icon: FiCode, iconText: "</>", value: "500+", label: "DSA Problems Solved" },
+              { icon: FaRocket, value: "03+", label: "Projects Built" },
+              { icon: FiBriefcase, value: "01", label: "Industry Experiences" },
+              { icon: FaGraduationCap, value: "2028", label: "B.Tech Graduate" }
+            ].map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <div key={index} className="flex flex-col items-center justify-center text-center">
+                  {stat.iconText ? (
+                    <span className="text-[18px] text-accent-blue mb-1.5 font-medium filter drop-shadow-[0_0_5px_rgba(127,184,155,0.4)]">
+                      {stat.iconText}
+                    </span>
+                  ) : (
+                    <Icon className="text-[18px] text-accent-blue mb-1.5 filter drop-shadow-[0_0_5px_rgba(127,184,155,0.4)]" />
+                  )}
+                  <p className="text-xl font-extrabold tracking-tight text-white leading-tight">{stat.value}</p>
+                  <p className="mt-0.5 text-[9.5px] font-medium leading-tight text-slate-400">{stat.label}</p>
+                </div>
+              );
             })}
           </motion.div>
         </div>
