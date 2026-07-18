@@ -17,7 +17,7 @@ export const experience = [
     technologies: ["Python", "FastAPI", "LangChain", "LangGraph", "AI Agents", "REST APIs", "PostgreSQL", "Docker", "Git"]
   },
   {
-    role: "DSA Lead",
+    role: "DSA & CP Lead",
     company: "Adani Student Programming & Development Club",
     date: "Sep 2025 – Present",
     location: "On-site",
