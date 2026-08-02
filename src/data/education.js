@@ -17,7 +17,7 @@ export const education = [
   {
     role: "Higher Secondary Education (Class 12 – Science, GBSC)",
     company: "Sunrays School, Surat, Gujarat",
-    date: "Aug 2020 – Mar 2024",
+    date: "Aug 2022 – Mar 2024",
     location: "Grade: A",
     mode: null,
     description:
@@ -31,7 +31,7 @@ export const education = [
   {
     role: "Secondary Education (Class 10, GBSC)",
     company: "M.T. Jariwala School, Surat, Gujarat",
-    date: "Apr 2019 – Mar 2022",
+    date: "Apr 2020 – Mar 2022",
     location: "Grade: A",
     mode: null,
     description:
