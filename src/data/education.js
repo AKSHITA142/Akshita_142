@@ -29,8 +29,8 @@ export const education = [
     ]
   },
   {
-    role: "Secondary Education (Class 10, CBSE)",
-    company: "St. Xavier's High School, Jajpur Road, Odisha",
+    role: "Secondary Education (Class 10, GBSC)",
+    company: "M.T. Jariwala School, Surat, Gujarat",
     date: "Apr 2019 – Mar 2020",
     location: "Grade: A",
     mode: null,
