@@ -16,7 +16,7 @@ export const education = [
   },
   {
     role: "Higher Secondary Education (Class 12 – Science, CBSE)",
-    company: "St. Xavier's High School, Jajpur Road, Odisha",
+    company: "",
     date: "Aug 2020 – Mar 2022",
     location: "Grade: A",
     mode: null,
