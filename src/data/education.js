@@ -15,7 +15,7 @@ export const education = [
     ]
   },
   {
-    role: "Higher Secondary Education (Class 12 – Science, CBSE)",
+    role: "Higher Secondary Education (Class 12 – Science, GBSC)",
     company: "Sunrays School, Surat, Gujarat",
     date: "Aug 2020 – Mar 2024",
     location: "Grade: A",
