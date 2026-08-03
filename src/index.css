@@ -88,12 +88,38 @@ a { text-decoration: none; }
 ::selection { background: rgba(127,184,155,.24); color: #fff; }
 
 .portfolio-canvas {
+  position: relative;
   overflow: hidden;
   background:
     radial-gradient(900px 680px at 8% 7%, var(--glow), transparent 62%),
     radial-gradient(700px 620px at 92% 27%, var(--glow-2), transparent 62%),
     var(--bg);
 }
+
+.portfolio-canvas::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 960px;
+  background-image: url("/images/network-mesh.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+}
+
+html.light .portfolio-canvas::before {
+  opacity: 0.05;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+
 .font-mono { font-family: 'DM Mono', monospace; }
 .site-container { width: min(960px, calc(100% - 80px)); margin-inline: auto; }
 .site-container--narrow { width: min(800px, calc(100% - 80px)); margin-inline: auto; }
@@ -127,6 +153,7 @@ a { text-decoration: none; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #373b3d; border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: #5d7768; }
+
 
 @media (max-width: 640px) {
   .site-container, .site-container--narrow { width: min(100% - 40px, 960px); }
