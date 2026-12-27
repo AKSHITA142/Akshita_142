@@ -4,7 +4,7 @@ import { projects } from "../data/projects";
 import Link from "./Link";
 import Tags from "./Tags";
 
-// How many projects show on the page. "View all" opens the full list.
+// How many projects show on the page. "View all" opens the rest.
 const FEATURED = 4;
 
 function ProjectCard({ project: p }) {
@@ -49,11 +49,11 @@ export default function Projects() {
       <dialog ref={dialog} className="all-projects" aria-labelledby="all-projects-title" onClick={(e) => e.target === dialog.current && close()}>
         <div className="all-projects-card">
           <div className="all-projects-head">
-            <h2 id="all-projects-title">All projects</h2>
-            <button type="button" className="close" onClick={close} aria-label="Close all projects"><FiX aria-hidden="true" /></button>
+            <h2 id="all-projects-title">More projects</h2>
+            <button type="button" className="close" onClick={close} aria-label="Close more projects"><FiX aria-hidden="true" /></button>
           </div>
           <div className="projects">
-            {projects.map((p) => <ProjectCard key={p.title} project={p} />)}
+            {projects.slice(FEATURED).map((p) => <ProjectCard key={p.title} project={p} />)}
           </div>
         </div>
       </dialog>

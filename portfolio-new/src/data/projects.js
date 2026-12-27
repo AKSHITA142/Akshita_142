@@ -3,6 +3,7 @@ import handwriting from "../assets/handwriting.jpg";
 import annapurti from "../assets/annapurti.jpg";
 import evindra from "../assets/evindra.jpg";
 import relaychat from "../assets/relaychat.jpg";
+import nexa from "../assets/nexa.jpg";
 import plugcli from "../assets/plugcli.jpg";
 
 // Projects appear two per row. "image" is optional; keep each pair the same so the row lines up.
@@ -85,6 +86,8 @@ export const projects = [
   {
     title: "Nexa",
     type: "AI agent",
+    image: nexa,
+    imageAlt: "Nexa home page",
     summary: "AI assistant that manages Calendar, Gmail, Sheets, Docs and Tasks.",
     highlight: "One agent picks the right tool from a typed or spoken request.",
     tech: ["n8n", "LangChain", "Gemini", "React"],

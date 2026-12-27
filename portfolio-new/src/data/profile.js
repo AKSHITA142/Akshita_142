@@ -18,7 +18,7 @@ export const profile = {
   about: [
     "I'm a pre-final year Computer Science (AI-ML) student at Adani University.",
     "I design and build scalable applications with Python, FastAPI and PostgreSQL, with a solid base in data structures and algorithms, system design, machine learning and deep learning.",
-    "I break down complex problems and turn them into simple, efficient solutions.",
+    "Strong at breaking down complex problems and building simple, efficient solutions.",
     "Looking for a team where I can work on innovative projects and grow as a Backend or AI/ML Engineer.",
   ],
   email: "akshitajariwala07@gmail.com",
