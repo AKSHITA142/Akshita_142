@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
 import { profile } from "../data/profile";
 import Link from "./Link";
@@ -7,20 +7,43 @@ const sections = ["About", "Experience", "Projects", "Skills", "Coding", "Educat
 
 // Marks the menu item for the section being read
 function useActiveSection() {
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("about");
+  const clicked = useRef(null);
+
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-25% 0px -65% 0px" }
-    );
-    document.querySelectorAll("main section").forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+    const update = () => {
+      // The reading line sits 30% down the screen and slides to the bottom as the page ends,
+      // so the last short sections get their turn too
+      const height = window.innerHeight;
+      const left = document.documentElement.scrollHeight - height - window.scrollY;
+      const line = Math.max(height * 0.3, height - left);
+      const passed = [...document.querySelectorAll("main section")].filter((s) => s.getBoundingClientRect().top <= line);
+      setActive(clicked.current ?? passed.at(-1)?.id ?? "about");
+    };
+    // A clicked item stays marked until the visitor scrolls again
+    const release = () => { clicked.current = null; };
+    const inputs = ["wheel", "touchmove", "keydown", "pointerdown"];
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    inputs.forEach((e) => window.addEventListener(e, release, { passive: true }));
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      inputs.forEach((e) => window.removeEventListener(e, release));
+    };
   }, []);
-  return active;
+
+  const choose = (id) => {
+    clicked.current = id;
+    setActive(id);
+  };
+  return [active, choose];
 }
 
 export default function Header() {
-  const active = useActiveSection();
+  const [active, choose] = useActiveSection();
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "dark");
 
   useEffect(() => {
@@ -44,7 +67,7 @@ export default function Header() {
       <nav className="menu" aria-label="Main">
         {sections.map((s) => {
           const id = s.toLowerCase();
-          return <a key={s} href={`#${id}`} aria-current={active === id ? "true" : undefined}>{s}</a>;
+          return <a key={s} href={`#${id}`} onClick={() => choose(id)} aria-current={active === id ? "true" : undefined}>{s}</a>;
         })}
       </nav>
       <div className="side-foot">
