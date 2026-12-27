@@ -17,7 +17,7 @@ export const profile = {
   // Each line is one bullet. The last one is shown in bold.
   about: [
     "I'm a pre-final year Computer Science (AI-ML) student at Adani University.",
-    "I design and build scalable applications with Python, FastAPI and PostgreSQL, with a solid base in data structures and algorithms, system design, machine learning and deep learning.",
+    "I design and build scalable applications with Python, FastAPI, PostgreSQL and many more technologies, with a solid base in DSA, system design, machine learning and deep learning.",
     "Strong at breaking down complex problems and building simple, efficient solutions.",
     "Looking for a team where I can work on innovative projects and grow as a Backend or AI/ML Engineer.",
   ],

@@ -4,6 +4,7 @@ import annapurti from "../assets/annapurti.jpg";
 import evindra from "../assets/evindra.jpg";
 import relaychat from "../assets/relaychat.jpg";
 import nexa from "../assets/nexa.jpg";
+import phishradar from "../assets/phishradar.jpg";
 import plugcli from "../assets/plugcli.jpg";
 
 // Projects appear two per row. "image" is optional; keep each pair the same so the row lines up.
@@ -49,7 +50,7 @@ export const projects = [
   },
   {
     title: "PlugCLI",
-    type: "Open source",
+    type: "CLI framework",
     image: plugcli,
     imageAlt: "PlugCLI documentation home page",
     summary: "Java framework for building command-line tools from plugins.",
@@ -92,6 +93,16 @@ export const projects = [
     highlight: "One agent picks the right tool from a typed or spoken request.",
     tech: ["n8n", "LangChain", "Gemini", "React"],
     links: [{ label: "GitHub", href: "https://github.com/AKSHITA142/Nexa" }],
+  },
+  {
+    title: "PhishRadar",
+    type: "Machine learning",
+    image: phishradar,
+    imageAlt: "PhishRadar home page",
+    summary: "Checks a link, email or SMS for phishing and gives a risk score from 0 to 100.",
+    highlight: "Uses separate models for links, emails and SMS, and shows the reasons behind each score.",
+    tech: ["Python", "FastAPI", "Machine learning"],
+    links: [{ label: "Live demo", href: "https://phishradar-e3cx.onrender.com/" }],
   },
   {
     title: "LaceLens-AI",

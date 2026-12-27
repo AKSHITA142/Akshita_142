@@ -4,7 +4,7 @@ import { projects } from "../data/projects";
 import Link from "./Link";
 import Tags from "./Tags";
 
-// How many projects show on the page. "View all" opens the rest.
+// How many projects show on the page. "More projects" opens the rest.
 const FEATURED = 4;
 
 function ProjectCard({ project: p }) {
@@ -38,7 +38,7 @@ export default function Projects() {
       <div className="section-head">
         <h2>Projects</h2>
         <button type="button" className="view-all" onClick={() => dialog.current.showModal()}>
-          View all <FiArrowUpRight aria-hidden="true" />
+          More projects <FiArrowUpRight aria-hidden="true" />
         </button>
       </div>
       <div className="projects">
