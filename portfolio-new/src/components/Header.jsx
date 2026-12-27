@@ -39,7 +39,7 @@ export default function Header() {
       <div className="identity">
         <h1>{profile.name}</h1>
         <p>{profile.title}</p>
-        <Link className="button primary" href={profile.resume}>View résumé</Link>
+        <Link className="button primary" href={profile.resume}>View resume</Link>
       </div>
       <nav className="menu" aria-label="Main">
         {sections.map((s) => {
