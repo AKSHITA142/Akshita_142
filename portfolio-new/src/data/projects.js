@@ -69,7 +69,7 @@ export const projects = [
     summary: "AI copilot that checks a dataset, suggests fixes and compares ML models.",
     highlight: "Built the RAG retrieval and a model testing pipeline with data leakage checks.",
     tech: ["Python", "FastAPI", "LangGraph", "Gemini"],
-    links: [{ label: "GitHub", href: "https://github.com/AKSHITA142/Evindra" }],
+    links: [], // Add GitHub back when the code is uploaded: https://github.com/AKSHITA142/Evindra
   },
   {
     title: "AssetFlow",
@@ -102,7 +102,10 @@ export const projects = [
     summary: "Checks a link, email or SMS for phishing and gives a risk score from 0 to 100.",
     highlight: "Uses separate models for links, emails and SMS, and shows the reasons behind each score.",
     tech: ["Python", "FastAPI", "Machine learning"],
-    links: [{ label: "Live demo", href: "https://phishradar-e3cx.onrender.com/" }],
+    links: [
+      { label: "Live demo", href: "https://phishradar-e3cx.onrender.com/" },
+      { label: "GitHub", href: "https://github.com/AKSHITA142/PhishRadar" },
+    ],
   },
   {
     title: "LaceLens-AI",
