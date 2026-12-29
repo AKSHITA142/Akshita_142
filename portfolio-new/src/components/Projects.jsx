@@ -9,10 +9,10 @@ const FEATURED = 4;
 
 function ProjectCard({ project: p }) {
   return (
-    <article className="project">
+    <article className={p.tall ? "project tall" : "project"}>
       {p.image && <img src={p.image} alt={p.imageAlt} width="1034" height="646" loading="lazy" />}
       <div className="project-title">
-        <h3>{p.title}</h3>
+        <h3>{p.title}{p.status && <span className="project-status">{p.status}</span>}</h3>
         <p className="muted">{p.type}</p>
       </div>
       <p className="summary">{p.summary}</p>

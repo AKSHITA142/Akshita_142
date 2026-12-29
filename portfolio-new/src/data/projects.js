@@ -3,14 +3,17 @@ import handwriting from "../assets/handwriting.jpg";
 import annapurti from "../assets/annapurti.jpg";
 import evindra from "../assets/evindra.jpg";
 import relaychat from "../assets/relaychat.jpg";
+import linkedin from "../assets/linkedin.jpg";
 import nexa from "../assets/nexa.jpg";
 import phishradar from "../assets/phishradar.jpg";
 import plugcli from "../assets/plugcli.jpg";
 
-// Projects appear two per row. "image" is optional; keep each pair the same so the row lines up.
+// Projects appear two per row. "image" is optional.
+// "status" shows a small label beside the name. "tall" lets two short cards stack beside this one.
 export const projects = [
   {
     title: "Handwriting-AI",
+    status: "In progress",
     type: "Generative AI",
     image: handwriting,
     imageAlt: "Handwriting-AI home page",
@@ -72,6 +75,16 @@ export const projects = [
     links: [], // Add GitHub back when the code is uploaded: https://github.com/AKSHITA142/Evindra
   },
   {
+    title: "LinkedIn Content Automation",
+    type: "AI agents",
+    image: linkedin,
+    imageAlt: "Steps of the pipeline: trends, research, write, image, approve, schedule",
+    summary: "AI agents that find trends, research them and create LinkedIn posts with images.",
+    highlight: "Supports multiple profiles, with human approval, automated scheduling and saved progress.",
+    tech: ["Python", "LangGraph", "LangChain", "Gemini"],
+    links: [],
+  },
+  {
     title: "AssetFlow",
     type: "Hackathon, team of four",
     image: assetflow,
@@ -96,6 +109,7 @@ export const projects = [
   },
   {
     title: "PhishRadar",
+    tall: true,
     type: "Machine learning",
     image: phishradar,
     imageAlt: "PhishRadar home page",
