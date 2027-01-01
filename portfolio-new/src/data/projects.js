@@ -27,7 +27,7 @@ export const projects = [
   },
   {
     title: "Evindra",
-    type: "AI/ML, team of two",
+    type: "AI/ML",
     image: evindra,
     imageAlt: "Evindra home page",
     summary: "Cleans a raw CSV for machine learning, explains every change and ranks the best models.",
