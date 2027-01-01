@@ -26,19 +26,6 @@ export const projects = [
     ],
   },
   {
-    title: "AnnaPurti",
-    type: "AI and backend",
-    image: annapurti,
-    imageAlt: "AnnaPurti home page",
-    summary: "Food rescue platform that gets surplus food to NGOs before it spoils.",
-    highlight: "Wrote the allocation and routing engine in pure Python, covered by 57 automated tests.",
-    tech: ["Python", "FastAPI", "PostgreSQL", "React"],
-    links: [
-      { label: "Live demo", href: "https://annapurti.vercel.app/" },
-      { label: "GitHub", href: "https://github.com/AKSHITA142/Annapurti" },
-    ],
-  },
-  {
     title: "Evindra",
     type: "AI/ML, team of two",
     image: evindra,
@@ -49,6 +36,19 @@ export const projects = [
     links: [
       { label: "Live demo", href: "https://evindra.vercel.app/" },
       { label: "GitHub", href: "https://github.com/AKSHITA142/Evindra" },
+    ],
+  },
+  {
+    title: "AnnaPurti",
+    type: "AI and backend",
+    image: annapurti,
+    imageAlt: "AnnaPurti home page",
+    summary: "Food rescue platform that gets surplus food to NGOs before it spoils.",
+    highlight: "Wrote the allocation and routing engine in pure Python, covered by 57 automated tests.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "React"],
+    links: [
+      { label: "Live demo", href: "https://annapurti.vercel.app/" },
+      { label: "GitHub", href: "https://github.com/AKSHITA142/Annapurti" },
     ],
   },
   {
