@@ -39,6 +39,16 @@ export const projects = [
     ],
   },
   {
+    title: "LinkedIn Content Automation",
+    type: "AI agents",
+    image: linkedin,
+    imageAlt: "Steps of the pipeline: trends, research, write, image, approve, schedule",
+    summary: "AI agents that find trends, research them and create LinkedIn posts with images.",
+    highlight: "Supports multiple profiles, with human approval, automated scheduling and saved progress.",
+    tech: ["Python", "LangGraph", "LangChain", "Gemini"],
+    links: [],
+  },
+  {
     title: "AnnaPurti",
     type: "AI and backend",
     image: annapurti,
@@ -49,19 +59,6 @@ export const projects = [
     links: [
       { label: "Live demo", href: "https://annapurti.vercel.app/" },
       { label: "GitHub", href: "https://github.com/AKSHITA142/Annapurti" },
-    ],
-  },
-  {
-    title: "PlugCLI",
-    type: "CLI framework",
-    image: plugcli,
-    imageAlt: "PlugCLI documentation home page",
-    summary: "Java framework for building command-line tools from plugins.",
-    highlight: "Published on Maven Central. New commands load at runtime without changing the core.",
-    tech: ["Java 21", "Maven", "Reflection API"],
-    links: [
-      { label: "Live demo", href: "https://plug-cli.vercel.app/" },
-      { label: "GitHub", href: "https://github.com/AKSHITA142/plugCLI" },
     ],
   },
   {
@@ -78,14 +75,17 @@ export const projects = [
     ],
   },
   {
-    title: "LinkedIn Content Automation",
-    type: "AI agents",
-    image: linkedin,
-    imageAlt: "Steps of the pipeline: trends, research, write, image, approve, schedule",
-    summary: "AI agents that find trends, research them and create LinkedIn posts with images.",
-    highlight: "Supports multiple profiles, with human approval, automated scheduling and saved progress.",
-    tech: ["Python", "LangGraph", "LangChain", "Gemini"],
-    links: [],
+    title: "PlugCLI",
+    type: "CLI framework",
+    image: plugcli,
+    imageAlt: "PlugCLI documentation home page",
+    summary: "Java framework for building command-line tools from plugins.",
+    highlight: "Published on Maven Central. New commands load at runtime without changing the core.",
+    tech: ["Java 21", "Maven", "Reflection API"],
+    links: [
+      { label: "Live demo", href: "https://plug-cli.vercel.app/" },
+      { label: "GitHub", href: "https://github.com/AKSHITA142/plugCLI" },
+    ],
   },
   {
     title: "AssetFlow",
