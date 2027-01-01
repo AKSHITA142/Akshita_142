@@ -19,6 +19,7 @@ function ProjectCard({ project: p }) {
       <p>{p.highlight}</p>
       <Tags items={p.tech} />
       <div className="project-links">
+        {p.note && <p className="project-note">{p.note}</p>}
         {p.links.map((l) => (
           <Link key={l.label} href={l.href}>
             {l.label}<span className="sr-only"> for {p.title}</span>

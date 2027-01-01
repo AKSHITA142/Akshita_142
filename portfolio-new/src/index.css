@@ -125,7 +125,8 @@ section + section { margin-top: 48px; }
 .project-status { display: inline-block; margin-left: 9px; padding: 1px 9px; border: 1px solid currentColor; border-radius: 99px; color: var(--accent); font-size: 12px; font-weight: 650; vertical-align: 2px; }
 .summary { margin-block: 6px 3px; color: var(--text); font-weight: 600; }
 .project-links { display: flex; gap: 18px; margin-top: auto; padding-top: 8px; font-weight: 650; }
-.project-links a { padding-block: 4px; }
+.project-links a, .project-note { padding-block: 4px; }
+.project-note { color: var(--muted); font-weight: 600; }
 
 .all-projects { width: min(980px, 100% - 48px); max-width: none; height: fit-content; max-height: min(920px, 100dvh - 40px); margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--bg); color: var(--soft); overflow: hidden; box-shadow: 0 24px 80px rgb(0 0 0 / 0.45); }
 .all-projects::backdrop { background: rgb(8 10 13 / 0.7); backdrop-filter: blur(4px); }

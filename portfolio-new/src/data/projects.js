@@ -9,7 +9,7 @@ import phishradar from "../assets/phishradar.jpg";
 import plugcli from "../assets/plugcli.jpg";
 
 // Projects appear two per row. "image" is optional.
-// "status" shows a small label beside the name. "tall" lets two short cards stack beside this one.
+// "status" shows a small label beside the name, and "note" a line of text beside the links. "tall" lets two short cards stack beside this one.
 export const projects = [
   {
     title: "Handwriting-AI",
@@ -46,6 +46,7 @@ export const projects = [
     summary: "AI agents that find trends, research them and create LinkedIn posts with images.",
     highlight: "Supports multiple profiles, with human approval, automated scheduling and saved progress.",
     tech: ["Python", "LangGraph", "LangChain", "Gemini"],
+    note: "Internship project",
     links: [],
   },
   {
